@@ -1,4 +1,4 @@
-import {prepareEvents, filterEvents, summarize} from './network-core.mjs';
+import {prepareEvents, filterEvents, summarize} from './network-core.mjs?v=quarter-20261216';
 const $=id=>document.getElementById(id), fmt=n=>n.toLocaleString('en-US');
 const SVG='http://www.w3.org/2000/svg';
 function elt(tag, cls, txt){const el=document.createElement(tag);if(cls)el.className=cls;if(txt!==undefined)el.textContent=txt;return el;}
