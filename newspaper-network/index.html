@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,700;6..72,800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="network.css?v=verified-20261216">
+<link rel="stylesheet" href="network.css?v=layout-20261216">
 </head>
 <body>
 <div class="wrap">
@@ -20,22 +20,6 @@
     <p class="caution">These are newspaper locations, not protest locations. Connections indicate co-coverage in the collected pages, not a demonstrated route of syndication or transmission.</p>
   </header>
   <main>
-    <section class="controls" aria-label="Network filters">
-      <div class="timeline">
-        <div class="timeline-head"><label for="year">Publication date of event cluster</label><output for="year" id="year-label">1946–1956 Q4</output><button id="play" type="button" aria-label="Play timeline">▶ Play</button></div>
-        <input id="year" type="range" min="0" max="43" value="43" step="1" aria-valuetext="1946 Q1 to 1956 Q4">
-        <div class="ticks" id="timeline-ticks" aria-hidden="true"><span>1946</span><span>1948</span><span>1950</span><span>1952</span><span>1954</span><span>1956 Q4</span></div>
-      </div>
-      <div class="filter-grid">
-        <label class="check"><input type="checkbox" id="cumulative" checked> Cumulative</label>
-        <label class="check"><input type="checkbox" id="connected"> Connected cities only</label>
-        <label class="field">Time step<select id="time-step"><option value="quarter" selected>Quarter</option><option value="year">Year</option></select></label>
-        <label class="field">Found by<select id="found"><option value="all">All sources</option><option value="phrase">Phrase searches</option><option value="sample">Sample only</option></select></label>
-        <label class="field">Minimum shared events<select id="minimum"><option value="1">1 or more</option><option value="2">2 or more</option><option value="3">3 or more</option><option value="5">5 or more</option></select></label>
-        <label class="field evidence-field">Article-source evidence<select id="evidence"><option value="all">All coverage</option><option value="verified">Verified shared source only</option><option value="leads">Any source-credit lead</option><option value="wire_service">Wire-service lead</option><option value="newspaper_credit">Newspaper credit / reprint lead</option><option value="syndicated_feature">Syndicated feature / caption lead</option><option value="byline">Named byline lead</option><option value="other_format">Letter / statement lead</option><option value="unclear_credit">Unresolved credit</option></select></label>
-        <button type="button" id="reset">Reset</button>
-      </div>
-    </section>
     <div id="loading" role="status">Loading publication geography…</div>
     <div id="content" hidden>
       <div class="metrics" aria-label="Network totals">
@@ -45,11 +29,21 @@
         <div><strong id="co-count">—</strong><span>Multi-city clusters</span></div>
         <div><strong id="edge-count">—</strong><span>Visible connections</span></div>
       </div>
-      <section class="pilot" aria-label="Article-source evidence pilot">
-        <div class="pilot-head"><strong>Article-source research pilot</strong><span><strong id="lead-count">—</strong> clusters with leads in selected date range</span></div>
-        <p id="pilot-status"></p>
-        <p id="pilot-method" class="evidence-note"></p>
-        <p><a href="provenance.json">Evidence records (JSON)</a> · <a href="../research/article-provenance/pilot_pages.csv">311-page review queue (CSV)</a> · <a href="https://github.com/KevinHegg/us-protests-1946-1956/tree/main/research/article-provenance">OCR workflow</a></p>
+      <section class="controls" aria-label="Network filters">
+        <div class="timeline">
+          <div class="timeline-head"><label for="year">Publication date of event cluster</label><output for="year" id="year-label">1946–1956 Q4</output><button id="play" type="button" aria-label="Play timeline">▶ Play</button></div>
+          <input id="year" type="range" min="0" max="43" value="43" step="1" aria-valuetext="1946 Q1 to 1956 Q4">
+          <div class="ticks" id="timeline-ticks" aria-hidden="true"><span>1946</span><span>1948</span><span>1950</span><span>1952</span><span>1954</span><span>1956 Q4</span></div>
+        </div>
+        <div class="filter-grid">
+          <label class="check"><input type="checkbox" id="cumulative" checked> Cumulative</label>
+          <label class="check"><input type="checkbox" id="connected"> Connected cities only</label>
+          <label class="field">Time step<select id="time-step"><option value="quarter" selected>Quarter</option><option value="year">Year</option></select></label>
+          <label class="field">Found by<select id="found"><option value="all">All sources</option><option value="phrase">Phrase searches</option><option value="sample">Sample only</option></select></label>
+          <label class="field">Minimum shared events<select id="minimum"><option value="1">1 or more</option><option value="2">2 or more</option><option value="3">3 or more</option><option value="5">5 or more</option></select></label>
+          <label class="field evidence-field">Article-source evidence<select id="evidence"><option value="all">All coverage</option><option value="verified">Verified shared source only</option><option value="leads">Any source-credit lead</option><option value="wire_service">Wire-service lead</option><option value="newspaper_credit">Newspaper credit / reprint lead</option><option value="syndicated_feature">Syndicated feature / caption lead</option><option value="byline">Named byline lead</option><option value="other_format">Letter / statement lead</option><option value="unclear_credit">Unresolved credit</option></select></label>
+          <button type="button" id="reset">Reset</button>
+        </div>
       </section>
       <section id="network" class="network-card" aria-labelledby="map-label">
         <div class="map-top"><div><h2 id="map-label">Newspaper coverage network</h2><p>Click a city or connection to investigate its source pages.</p></div><div class="map-tools" aria-label="Map zoom"><button id="zoom-out" title="Zoom out" aria-label="Zoom out">−</button><button id="zoom-in" title="Zoom in" aria-label="Zoom in">+</button><button id="zoom-reset" title="Reset map view">Reset view</button></div></div>
@@ -61,6 +55,14 @@
         <div class="legend"><span><i class="dot"></i> City · size by distinct event clusters</span><span><i class="line"></i> Co-coverage · width by shared clusters</span><span><i class="dim"></i> No visible connection</span></div>
         <p class="map-note" id="evidence-note"></p><p class="map-note">Inset distances and connection curves are schematic; current state boundaries are geographic reference only. <span id="shown-note"></span></p>
       </section>
+      <details class="pilot" aria-label="Article-source evidence pilot">
+        <summary class="pilot-head"><strong>Article-source research pilot</strong><span><strong id="lead-count">—</strong> clusters with leads in selected date range</span></summary>
+        <div class="pilot-body">
+          <p id="pilot-status"></p>
+          <p id="pilot-method" class="evidence-note"></p>
+          <p><a href="provenance.json">Evidence records (JSON)</a> · <a href="../research/article-provenance/pilot_pages.csv">311-page review queue (CSV)</a> · <a href="https://github.com/KevinHegg/us-protests-1946-1956/tree/main/research/article-provenance">OCR workflow</a></p>
+        </div>
+      </details>
       <div class="explore">
         <section class="panel" aria-labelledby="cities-heading">
           <div class="panel-head"><div><h2 id="cities-heading">Publication cities</h2><p>Ranked by distinct event clusters.</p></div><button id="clear-selection" hidden>Clear selection</button></div>
