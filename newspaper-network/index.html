@@ -22,13 +22,14 @@
   <main>
     <section class="controls" aria-label="Network filters">
       <div class="timeline">
-        <div class="timeline-head"><label for="year">Publication year of event cluster</label><output for="year" id="year-label">1946–1956</output><button id="play" type="button" aria-label="Play timeline">▶ Play</button></div>
-        <input id="year" type="range" min="1946" max="1956" value="1956" step="1">
-        <div class="ticks"><span>1946</span><span>1948</span><span>1950</span><span>1952</span><span>1954</span><span>1956</span></div>
+        <div class="timeline-head"><label for="year">Publication date of event cluster</label><output for="year" id="year-label">1946–1956 Q4</output><button id="play" type="button" aria-label="Play timeline">▶ Play</button></div>
+        <input id="year" type="range" min="0" max="43" value="43" step="1" aria-valuetext="1946 Q1 to 1956 Q4">
+        <div class="ticks" id="timeline-ticks" aria-hidden="true"><span>1946</span><span>1948</span><span>1950</span><span>1952</span><span>1954</span><span>1956 Q4</span></div>
       </div>
       <div class="filter-grid">
         <label class="check"><input type="checkbox" id="cumulative" checked> Cumulative</label>
         <label class="check"><input type="checkbox" id="connected"> Connected cities only</label>
+        <label class="field">Time step<select id="time-step"><option value="quarter" selected>Quarter</option><option value="year">Year</option></select></label>
         <label class="field">Found by<select id="found"><option value="all">All sources</option><option value="phrase">Phrase searches</option><option value="sample">Sample only</option></select></label>
         <label class="field">Minimum shared events<select id="minimum"><option value="1">1 or more</option><option value="2">2 or more</option><option value="3">3 or more</option><option value="5">5 or more</option></select></label>
         <button type="button" id="reset">Reset</button>
@@ -70,7 +71,7 @@
           <li>Each event cluster in <a href="../events_final.json">events_final.json</a> supplies a representative page and any corroborating page URLs. Publication titles are matched by Library of Congress Control Number (LCCN), not by fuzzy name matching. City locations are approximate municipal centers.</li>
           <li>Links are undirected: each event cluster contributes at most one link to each unordered pair of distinct publication cities. Multiple pages by the same city add citations but not extra links or events. Same-city cross-newspaper coverage contributes to that city's totals, not a geographic connection.</li>
           <li>To count event–page citations, the title LCCN, issue date, edition and page number identify a page. Search-query parameters are ignored; repeat URLs within an event cluster are counted once. A page reporting multiple distinct clusters can contribute to each.</li>
-          <li>The year filter uses the event cluster’s assigned date, which is based on newspaper publication dates. It is not a separately verified date of protest action. The original automated clustering and OCR limitations apply; co-coverage is evidence of a cluster, not proof that two papers reprinted the same story.</li>
+          <li>The timeline uses the event cluster’s assigned date, which is based on newspaper publication dates. Choose calendar quarters (January–March, April–June, July–September, October–December) or years; cumulative mode includes all clusters up through the selected period. Corroborating pages may fall outside the assigned period. It is not a separately verified date of protest action. The original automated clustering and OCR limitations apply; co-coverage is evidence of a cluster, not proof that two papers reprinted the same story.</li>
           <li>Coverage is not a census of American protests or the press. The sampled Chronicling America corpus includes overseas events, and digitization, search, and clustering practices shape the network.</li>
           <li>Sources: <a href="https://www.loc.gov/collections/chronicling-america/">Library of Congress, Chronicling America</a>; <a href="authority.json">publication-city authority with catalog links</a>; <a href="https://github.com/PublicaMundi/MappingAPI/blob/master/data/geojson/us-states.json">state outline geometry</a>; <a href="../research/METHOD.md">project methodology</a>. Alaska and the U.S. Virgin Islands have separate insets. No protest sites are inferred from publisher addresses.</li>
         </ul>

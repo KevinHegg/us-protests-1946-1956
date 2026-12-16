@@ -27,9 +27,22 @@ export function prepareEvents(rows, authority) {
   });
 }
 
-export function filterEvents(events, year, cumulative, foundBy = 'all') {
-  return events.filter(e => (cumulative ? e.year <= year : e.year === year)
-    && (foundBy === 'all' || (foundBy === 'sample') === e.sampleOnly));
+// Calendar quarters are determined by the event cluster's assigned date,
+// not by the date of a particular corroborating page.
+export function quarterOf(date) {
+  const match = /^(\d{4})-(0[1-9]|1[0-2])-\d{2}$/.exec(date || '');
+  return match ? Math.ceil(Number(match[2])/3) : null;
+}
+
+export function filterEvents(events, year, cumulative, foundBy = 'all', quarter = null) {
+  return events.filter(e => {
+    if (foundBy !== 'all' && (foundBy === 'sample') !== e.sampleOnly) return false;
+    if (quarter === null) return cumulative ? e.year <= year : e.year === year;
+    const q = quarterOf(e.date);
+    if (q === null) return false;
+    const eventPeriod = e.year*4+q-1, targetPeriod = year*4+quarter-1;
+    return cumulative ? eventPeriod <= targetPeriod : eventPeriod === targetPeriod;
+  });
 }
 
 export function summarize(events) {

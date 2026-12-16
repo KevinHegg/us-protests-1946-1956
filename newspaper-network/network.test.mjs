@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {parsePage, prepareEvents, filterEvents, summarize} from './network-core.mjs';
+import {parsePage, prepareEvents, filterEvents, summarize, quarterOf} from './network-core.mjs';
 const read = path => JSON.parse(fs.readFileSync(new URL(path, import.meta.url),'utf8'));
 const auth=read('./authority.json'), geo=read('./geometry.json'), raw=read('../events_final.json');
 const events=prepareEvents(raw.events,auth), all=summarize(events);
@@ -37,4 +37,27 @@ test('year and discovery filters reconcile with published totals',()=>{
 test('all city markers inside map and all titles point to LOC',()=>{
   for(const [name,xy] of Object.entries(geo.points)){assert.ok(auth.locations[name]);assert.ok(xy[0]>=0&&xy[0]<=1080&&xy[1]>=0&&xy[1]<=660);}
   for(const [id,p] of Object.entries(auth.publications)){assert.ok(auth.locations[p.city]);assert.equal(p.catalog,'https://www.loc.gov/item/'+id+'/');}
+});
+
+test('calendar quarter boundaries and quarter counts reconcile with annual counts',()=>{
+  assert.equal(quarterOf('1946-03-31'),1);assert.equal(quarterOf('1946-04-01'),2);
+  assert.equal(quarterOf('1956-06-30'),2);assert.equal(quarterOf('1956-07-01'),3);
+  assert.equal(quarterOf('1956-09-30'),3);assert.equal(quarterOf('1956-10-01'),4);
+  assert.equal(quarterOf('1956-13-01'),null);
+  assert.equal(filterEvents(events,1946,false,'all',1).length,62);
+  assert.equal(filterEvents(events,1946,false,'all',3).length,76);
+  assert.equal(filterEvents(events,1956,false,'all',4).length,31);
+  let count=0;
+  for(let year=1946;year<=1956;year++){
+    let perYear=0;
+    for(let q=1;q<=4;q++){
+      const n=filterEvents(events,year,false,'all',q).length;count+=n;perYear+=n;
+      assert.equal(filterEvents(events,year,true,'all',q).length,count);
+    }
+    assert.equal(perYear,filterEvents(events,year,false).length);
+    assert.equal(filterEvents(events,year,true,'all',4).length,filterEvents(events,year,true).length);
+  }
+  assert.equal(count,1125);
+  assert.equal(filterEvents(events,1956,true,'sample',4).length,80);
+  assert.equal(filterEvents(events,1956,true,'phrase',4).length,1045);
 });

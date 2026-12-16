@@ -6,7 +6,7 @@ This static GitHub Pages visualization uses the existing `../events_final.json`,
 - A city represents the approximate municipal center. The title authority retains links to the LOC title catalog and notes for ambiguous/multi-place titles.
 - An event–page citation is unique within each cluster by LCCN, issue date, edition, and page number. Search parameters other than the page number do not identify separate pages.
 - An undirected edge is one cluster shared by two different publication cities. All pairs contribute once per cluster. A title or city with several pages for the same cluster contributes only one event to that city.
-- The assigned cluster publication year drives the timeline and cumulative filter; the site does not infer the actual dates or locations of the protests.
+- The assigned cluster publication date drives the quarterly (44 steps, Q1 1946 through Q4 1956) or annual timeline and cumulative filter; corroborating pages can fall outside the selected cluster period; the site does not infer the actual dates or locations of the protests.
 - Modern state outlines are visual geographic context. Alaska and the U.S. Virgin Islands are separately projected/inset.
 
 To work locally, serve the repository's root (e.g. `python3 -m http.server 8000`) and visit `/newspaper-network/`. Run `node --test newspaper-network/network.test.mjs` from the repository root. If new LCCNs are added to the dataset, add their catalog metadata to authority.json and their projected city coordinates to geometry.json, then rerun the test. No build step or third-party map service is required at runtime.

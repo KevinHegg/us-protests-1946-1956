@@ -124,10 +124,26 @@ function renderDetails(){
   box.append(connections);
 }
 function renderSelection(){renderMap();renderCityList();renderDetails();}
+const FIRST_YEAR=1946,LAST_YEAR=1956;
+let timelineMode='quarter';
+function timelinePeriod(){
+  const i=Number($('year').value);
+  return timelineMode==='quarter'?{year:FIRST_YEAR+Math.floor(i/4),quarter:i%4+1}:{year:FIRST_YEAR+i,quarter:null};
+}
+function configureTimeline(mode,period){
+  timelineMode=mode;
+  $('year').max=String(mode==='quarter'?(LAST_YEAR-FIRST_YEAR+1)*4-1:LAST_YEAR-FIRST_YEAR);
+  $('year').value=String(mode==='quarter'?(period.year-FIRST_YEAR)*4+(period.quarter||4)-1:period.year-FIRST_YEAR);
+  $('time-step').value=mode;
+  $('timeline-ticks').lastElementChild.textContent=mode==='quarter'?'1956 Q4':'1956';
+}
 function refresh(){
-  const year=Number($('year').value),cum=$('cumulative').checked,minimum=Number($('minimum').value);
-  $('year-label').textContent=cum&&year!==1946?'1946–'+year:String(year);
-  summary=summarize(filterEvents(allEvents,year,cum,$('found').value));
+  const {year,quarter}=timelinePeriod(),cum=$('cumulative').checked,minimum=Number($('minimum').value);
+  const period=String(year)+(quarter?' Q'+quarter:'');
+  const first=year===FIRST_YEAR&&(quarter===null||quarter===1);
+  $('year-label').textContent=cum&&!first?FIRST_YEAR+'–'+period:period;
+  $('year').setAttribute('aria-valuetext',cum&&!first?(quarter?'1946 Q1 to ':'1946 to ')+period:period);
+  summary=summarize(filterEvents(allEvents,year,cum,$('found').value,quarter));
   visibleEdges=[...summary.edges.values()].filter(e=>e.events.length>=minimum&&geo.points[e.a]&&geo.points[e.b]);
   const linked=new Set(visibleEdges.flatMap(e=>[e.a,e.b]));
   visibleCities=[...summary.cities.values()].filter(c=>geo.points[c.name]&&(!$('connected').checked||linked.has(c.name)));
@@ -144,9 +160,9 @@ function refresh(){
 function stopPlay(){if(timer){clearInterval(timer);timer=null;}$('play').textContent='▶ Play';$('play').setAttribute('aria-label','Play timeline');}
 function play(){
   if(timer){stopPlay();return;}
-  if(Number($('year').value)>=1956){$('year').value='1946';refresh();}
+  if(Number($('year').value)>=Number($('year').max)){$('year').value='0';refresh();}
   $('play').textContent='Ⅱ Pause';$('play').setAttribute('aria-label','Pause timeline');
-  timer=setInterval(()=>{const next=Number($('year').value)+1;if(next>1956){stopPlay();return;}$('year').value=String(next);refresh();if(next===1956)stopPlay();},750);
+  timer=setInterval(()=>{const next=Number($('year').value)+1,max=Number($('year').max);if(next>max){stopPlay();return;}$('year').value=String(next);refresh();if(next===max)stopPlay();},timelineMode==='quarter'?500:750);
 }
 function resetView(){zoom=1;box=[0,0,1080,660];updateBox();}
 function updateBox(){box[0]=Math.max(0,Math.min(1080-box[2],box[0]));box[1]=Math.max(0,Math.min(660-box[3],box[1]));map.setAttribute('viewBox',box.join(' '));map.classList.toggle('zoomed',zoom>1);$('zoom-out').disabled=zoom<=1;$('zoom-in').disabled=zoom>=4;}
@@ -156,11 +172,12 @@ map.addEventListener('pointermove',e=>{if(!drag)return;const rect=map.getBoundin
 for(const type of ['pointerup','pointercancel','lostpointercapture'])map.addEventListener(type,()=>{drag=null;map.classList.remove('dragging');});
 $('zoom-in').addEventListener('click',()=>changeZoom(1.5));$('zoom-out').addEventListener('click',()=>changeZoom(1/1.5));$('zoom-reset').addEventListener('click',resetView);
 $('year').addEventListener('input',()=>{stopPlay();refresh();});
+$('time-step').addEventListener('change',()=>{stopPlay();const period=timelinePeriod();configureTimeline($('time-step').value,period);refresh();});
 for(const id of ['cumulative','connected','found','minimum'])$(id).addEventListener('change',()=>{stopPlay();refresh();});
 $('search-city').addEventListener('input',renderCityList);
 $('clear-selection').addEventListener('click',clearSelection);
 $('play').addEventListener('click',play);
-$('reset').addEventListener('click',()=>{stopPlay();$('year').value='1956';$('cumulative').checked=true;$('connected').checked=false;$('found').value='all';$('minimum').value='1';$('search-city').value='';selectedCity=null;selectedEdge=null;resetView();refresh();});
+$('reset').addEventListener('click',()=>{stopPlay();configureTimeline('quarter',{year:LAST_YEAR,quarter:4});$('cumulative').checked=true;$('connected').checked=false;$('found').value='all';$('minimum').value='1';$('search-city').value='';selectedCity=null;selectedEdge=null;resetView();refresh();});
 try{
   const [data,a,g]=await Promise.all([safeFetch('../events_final.json'),safeFetch('authority.json'),safeFetch('geometry.json')]);authority=a;geo=g;
   allEvents=prepareEvents(data.events,authority);const audit=summarize(allEvents);
