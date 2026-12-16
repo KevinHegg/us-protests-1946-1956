@@ -68,8 +68,8 @@ test('article-source pilot is page-scoped and does not change baseline counts',(
   const priority=enriched.filter(e=>new Set(e.pages.map(p=>p.city)).size>1);
   assert.equal(priority.length,evidence.scope.multiCityClusters);
   assert.equal(new Set(priority.flatMap(e=>e.pages.map(p=>p.key))).size,evidence.scope.priorityPages);
-  assert.equal(evidence.scope.scanReviewedPages,0);
-  assert.equal(evidence.verifiedPairs.length,0);
+  assert.equal(evidence.scope.scanReviewedPages,4);
+  assert.equal(evidence.verifiedPairs.length,2);
   assert.equal(evidence.comparators.length,2);
   assert.equal(filterEvidence(enriched,'all').length,1125);
   assert.equal(summarize(enriched).edges.size,all.edges.size);
@@ -80,6 +80,20 @@ test('article-source pilot is page-scoped and does not change baseline counts',(
   assert.equal(filterEvidence(enriched,'unclear_credit').length,3);
   assert.equal(filterEvidence(enriched,'rejected_adjacent').length,0);
   assert.equal(filterEvidence(filterEvents(enriched,1946,false,'all',1),'leads').length,1);
+  const verified=filterEvidence(enriched,'verified');
+  assert.equal(verified.length,2);
+  const verifiedSummary=summarize(verified,{verifiedOnly:true});
+  assert.equal(verifiedSummary.edges.size,1);assert.equal(verifiedSummary.pageCount,4);
+  assert.equal([...verifiedSummary.edges.values()][0].events.length,2);
+  assert.equal([...verifiedSummary.edges.values()][0].verifiedPairs.length,2);
+  assert.equal(filterEvidence(filterEvents(enriched,1946,false,'all',1),'verified').length,1);
+  const invalid=structuredClone(evidence);invalid.verifiedPairs[0].pageKeys[1]='not-a-page';
+  assert.throws(()=>attachProvenance(prepareEvents(raw.events,auth),invalid));
+  // A third city sharing this event must not acquire a verified edge.
+  const third={...verified[0].pages[0],key:'synthetic-third',city:'Unverified City'};
+  const synthetic={...verified[0],pages:[...verified[0].pages,third]};
+  assert.equal(summarize([synthetic],{verifiedOnly:true}).edges.size,1);
+  assert.equal(summarize([synthetic],{verifiedOnly:true}).cities.size,2);
   const one=enriched[14];assert.equal(one.observations[0].pageKey,one.pages[0].key);
   assert.equal(one.comparators[0].publication,'The Bend Bulletin');
   assert.throws(()=>attachProvenance(prepareEvents(raw.events,auth),{observations:[{...evidence.observations[0],pageKey:'not-a-page'}]}));

@@ -5,25 +5,37 @@
     "multiCityClusters": 137,
     "priorityPages": 311,
     "screenedRepresentativeExcerpts": 137,
-    "scanReviewedPages": 0,
-    "method": "Existing machine OCR excerpts screened for credit cues; independent archival text comparators for two clusters. Original scan viewer blocked by security verification. No new OCR on original pages."
+    "scanReviewedPages": 4,
+    "method": "Existing representative excerpts screened for credits. Four original article headers re-OCRed and visually checked after successful browser verification; two mapped United Press dispatch pairs verified. Most direct image/ALTO downloads returned HTTP 403, and the viewer is intermittently slow; remaining pages await review."
   },
   "observations": [
     {
       "eventKey": "1946-01-10|sn82016181/1946-01-10/ed-1/sp=2",
       "pageKey": "sn82016181/1946-01-10/ed-1/sp=2",
       "category": "wire_service",
-      "credit": "By Un.ted Press",
-      "note": "Possible United Press credit. An independent archival text copy matches the opening, but the mapped page and the other newspaper remain unreviewed.",
-      "status": "excerpt_lead"
+      "credit": "By United Press",
+      "headline": "Brass Hats Muzzle “Stars and Stripes”",
+      "note": "Printed credit and opening confirmed in viewer; matches the Waterbury article and independently indexed Bend Bulletin copy.",
+      "status": "scan_verified",
+      "cropUrl": "evidence/1946-pilot-0.jpg",
+      "ocrCredit": "By United Press",
+      "captureMethod": "viewer screenshot",
+      "cropSHA256": "03df470056bfaef64608acb681c1086e92674cece7834487b8440ef0ecc5ac4a",
+      "normalizedSource": "United Press"
     },
     {
       "eventKey": "1946-04-16|sn82016181/1946-04-16/ed-1/sp=10",
       "pageKey": "sn82016181/1946-04-16/ed-1/sp=10",
       "category": "wire_service",
-      "credit": "Johnny Rebs Drive on Hannegan Ur United Press",
-      "note": "Probable United Press credit; OCR likely corrupts the preceding word.",
-      "status": "excerpt_lead"
+      "credit": "By United Press",
+      "headline": "Johnny Rebs Drive on Hannegan",
+      "note": "Printed credit verified against full-resolution original; opening matches the Waterbury report with minor editing.",
+      "status": "scan_verified",
+      "cropUrl": "evidence/1946-pilot-1.jpg",
+      "ocrCredit": "By United Press",
+      "captureMethod": "original JP2",
+      "cropSHA256": "516965833d67a765a58d914f702162a859e0d26d97d27dfcf94a395e9cc07596",
+      "normalizedSource": "United Press"
     },
     {
       "eventKey": "1946-05-24|sn83016804/1946-05-24/ed-1/sp=4",
@@ -88,6 +100,34 @@
       "credit": "OBJECTION TO FACTS? (Norfolk Ledger-Dispatch)",
       "note": "Newspaper credit suggests possible scissors-and-paste material; credited newspaper is not a mapped member of this cluster.",
       "status": "excerpt_lead"
+    },
+    {
+      "eventKey": "1946-01-10|sn82016181/1946-01-10/ed-1/sp=2",
+      "pageKey": "sn82014085/1946-01-10/ed-1/sp=1",
+      "category": "wire_service",
+      "credit": "BY UNITED PRESS",
+      "headline": "Army Flayed For Muzzling Stars-Stripes",
+      "note": "Printed credit and opening match the Washington article; changed headline and minor copy editing.",
+      "status": "scan_verified",
+      "cropUrl": "evidence/1946-pilot-2.jpg",
+      "ocrCredit": "BY UNITED PRESS",
+      "captureMethod": "viewer screenshot",
+      "cropSHA256": "095ad0479a7df50459781b631ad6d68b48989224e365c2d6712bb062e32f77ce",
+      "normalizedSource": "United Press"
+    },
+    {
+      "eventKey": "1946-04-16|sn82016181/1946-04-16/ed-1/sp=10",
+      "pageKey": "sn82014085/1946-04-16/ed-1/sp=4",
+      "category": "wire_service",
+      "credit": "Washington, April 16—(UP)—",
+      "headline": "Gripe Parley Of Democrats Set Tomorrow",
+      "note": "Printed dateline identifies UP; opening and following paragraphs match Washington report with minor editing.",
+      "status": "scan_verified",
+      "cropUrl": "evidence/1946-pilot-3.jpg",
+      "ocrCredit": "Washington, April 16—(UP)—",
+      "captureMethod": "viewer screenshot",
+      "cropSHA256": "15041d419c2032efc05933ffbb79b5b06d2cdbfe829df4f8a27ef4f48ccbc85c",
+      "normalizedSource": "United Press"
     }
   ],
   "comparators": [
@@ -114,5 +154,30 @@
       "note": "Matching caption in the archival text; the WNU credit is on the same page. Visual association with the caption is not yet established."
     }
   ],
-  "verifiedPairs": []
+  "verifiedPairs": [
+    {
+      "eventKey": "1946-01-10|sn82016181/1946-01-10/ed-1/sp=2",
+      "pageKeys": [
+        "sn82016181/1946-01-10/ed-1/sp=2",
+        "sn82014085/1946-01-10/ed-1/sp=1"
+      ],
+      "category": "wire_service",
+      "source": "United Press",
+      "relationship": "same_dispatch",
+      "direction": "unknown",
+      "note": "Both mapped original scans print the United Press credit; the same opening and following paragraph are reproduced under different headlines, with minor copy editing. Shared source, not evidence of newspaper-to-newspaper transmission."
+    },
+    {
+      "eventKey": "1946-04-16|sn82016181/1946-04-16/ed-1/sp=10",
+      "pageKeys": [
+        "sn82016181/1946-04-16/ed-1/sp=10",
+        "sn82014085/1946-04-16/ed-1/sp=4"
+      ],
+      "category": "wire_service",
+      "source": "United Press",
+      "relationship": "same_dispatch",
+      "direction": "unknown",
+      "note": "Both mapped original scans print the United Press credit; the same opening and following paragraph are reproduced under different headlines, with minor copy editing. Shared source, not evidence of newspaper-to-newspaper transmission."
+    }
+  ]
 }

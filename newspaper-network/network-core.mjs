@@ -45,14 +45,16 @@ export function filterEvents(events, year, cumulative, foundBy = 'all', quarter 
   });
 }
 
-export function summarize(events) {
+export function summarize(events, {verifiedOnly=false}={}) {
   const cities = new Map(), edges = new Map(), titles = new Set();
   let pageCount = 0, multiCity = 0, rawCount = 0, duplicates = 0, unresolved = 0;
   for (const event of events) {
     const cityPages = new Map();
-    pageCount += event.pages.length;
+    const verifiedKeys=new Set((event.verifiedPairs||[]).flatMap(p=>p.pageKeys));
+    const pages=verifiedOnly?event.pages.filter(p=>verifiedKeys.has(p.key)):event.pages;
+    pageCount += pages.length;
     rawCount += event.rawCount; duplicates += event.duplicates; unresolved += event.unresolved;
-    for (const page of event.pages) {
+    for (const page of pages) {
       if (!cityPages.has(page.city)) cityPages.set(page.city, []);
       cityPages.get(page.city).push(page);
       titles.add(page.id);
@@ -67,8 +69,10 @@ export function summarize(events) {
     }
     for (let i=0; i<names.length; i++) for (let j=i+1; j<names.length; j++) {
       const a=names[i], b=names[j], key=JSON.stringify([a,b]);
-      if (!edges.has(key)) edges.set(key, {key,a,b,events:[]});
-      edges.get(key).events.push(event);
+      const verified=(event.verifiedPairs||[]).filter(p=>p.cityKey===key);
+      if (verifiedOnly && !verified.length) continue;
+      if (!edges.has(key)) edges.set(key, {key,a,b,events:[],verifiedPairs:[]});
+      edges.get(key).events.push(event);edges.get(key).verifiedPairs.push(...verified);
       for (const [x,y] of [[a,b],[b,a]]) {
         const m=cities.get(x).neighbors; m.set(y,(m.get(y)||0)+1);
       }
@@ -90,7 +94,7 @@ export const evidenceLabels = Object.freeze({
 export function attachProvenance(events, evidence) {
   const indexed = new Map(events.map(e => [e.date+'|'+e.pages[0]?.key,e]));
   for (const e of events) {
-    e.observations=[];e.comparators=[];
+    e.observations=[];e.comparators=[];e.verifiedPairs=[];
   }
   for (const o of evidence.observations || []) {
     const e=indexed.get(o.eventKey);
@@ -105,11 +109,23 @@ export function attachProvenance(events, evidence) {
     if (!e || c.status!=='external_text_match' || !c.url) throw Error('Unmatched external comparator');
     e.comparators.push(c);
   }
+  const seen=new Set();
+  for (const pair of evidence.verifiedPairs || []) {
+    const e=indexed.get(pair.eventKey);
+    if (!e || !Array.isArray(pair.pageKeys) || pair.pageKeys.length!==2 || !pair.source || !pair.note || pair.direction!=='unknown') throw Error('Invalid verified shared-source record');
+    const pages=pair.pageKeys.map(k=>e.pages.find(p=>p.key===k));
+    if (pages.some(p=>!p) || pages[0].city===pages[1].city ||
+        !pair.pageKeys.every(k=>e.observations.some(o=>o.pageKey===k && o.status==='scan_verified' && o.category===pair.category && o.normalizedSource===pair.source))) throw Error('A verified relationship needs two reviewed articles with the same documented source');
+    const pairKey=JSON.stringify([pair.eventKey,...pair.pageKeys.slice().sort()]);
+    if(seen.has(pairKey))throw Error('Duplicate verified article pair');seen.add(pairKey);
+    e.verifiedPairs.push({...pair,cityKey:JSON.stringify(pages.map(p=>p.city).sort())});
+  }
   return events;
 }
 
 export function filterEvidence(events, mode='all') {
   if (mode==='all') return events;
+  if (mode==='verified') return events.filter(e=>e.verifiedPairs?.length);
   return events.filter(e => (e.observations || []).some(o =>
     ['excerpt_lead','scan_verified'].includes(o.status) && (mode==='leads' || o.category===mode)));
 }

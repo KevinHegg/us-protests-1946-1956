@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,700;6..72,800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="network.css?v=provenance-20261216">
+<link rel="stylesheet" href="network.css?v=verified-20261216">
 </head>
 <body>
 <div class="wrap">
@@ -32,7 +32,7 @@
         <label class="field">Time step<select id="time-step"><option value="quarter" selected>Quarter</option><option value="year">Year</option></select></label>
         <label class="field">Found by<select id="found"><option value="all">All sources</option><option value="phrase">Phrase searches</option><option value="sample">Sample only</option></select></label>
         <label class="field">Minimum shared events<select id="minimum"><option value="1">1 or more</option><option value="2">2 or more</option><option value="3">3 or more</option><option value="5">5 or more</option></select></label>
-        <label class="field evidence-field">Article-source evidence<select id="evidence"><option value="all">All coverage</option><option value="leads">Any source-credit lead</option><option value="wire_service">Wire-service lead</option><option value="newspaper_credit">Newspaper credit / reprint lead</option><option value="syndicated_feature">Syndicated feature / caption lead</option><option value="byline">Named byline lead</option><option value="other_format">Letter / statement lead</option><option value="unclear_credit">Unresolved credit</option></select></label>
+        <label class="field evidence-field">Article-source evidence<select id="evidence"><option value="all">All coverage</option><option value="verified">Verified shared source only</option><option value="leads">Any source-credit lead</option><option value="wire_service">Wire-service lead</option><option value="newspaper_credit">Newspaper credit / reprint lead</option><option value="syndicated_feature">Syndicated feature / caption lead</option><option value="byline">Named byline lead</option><option value="other_format">Letter / statement lead</option><option value="unclear_credit">Unresolved credit</option></select></label>
         <button type="button" id="reset">Reset</button>
       </div>
     </section>
@@ -79,7 +79,7 @@
           <li>Links are undirected: each event cluster contributes at most one link to each unordered pair of distinct publication cities. Multiple pages by the same city add citations but not extra links or events. Same-city cross-newspaper coverage contributes to that city's totals, not a geographic connection.</li>
           <li>To count event–page citations, the title LCCN, issue date, edition and page number identify a page. Search-query parameters are ignored; repeat URLs within an event cluster are counted once. A page reporting multiple distinct clusters can contribute to each.</li>
           <li>The timeline uses the event cluster’s assigned date, which is based on newspaper publication dates. Choose calendar quarters (January–March, April–June, July–September, October–December) or years; cumulative mode includes all clusters up through the selected period. Corroborating pages may fall outside the assigned period. It is not a separately verified date of protest action. The original automated clustering and OCR limitations apply; co-coverage is evidence of a cluster, not proof that two papers reprinted the same story.</li>
-          <li>The article-source filters are based on provisional, page-specific cues in existing OCR excerpts, plus independent archival text comparisons. They narrow event clusters, not proven source-sharing links. A byline, agency credit, or publication credit does not establish what other newspapers in a cluster printed; new OCR and visual review of article boundaries are necessary. Missing cues do not demonstrate original reporting.</li>
+          <li>The article-source filters use page-specific cues and scan-reviewed evidence. Category filters narrow event clusters, not proven source-sharing links. Verified shared source only includes the specific article pairs with a documented matching source, never all pairs in an event cluster. A byline, agency credit, or publication credit does not establish what other newspapers in a cluster printed; new OCR and visual review of article boundaries are necessary. Missing cues do not demonstrate original reporting.</li>
           <li>Coverage is not a census of American protests or the press. The sampled Chronicling America corpus includes overseas events, and digitization, search, and clustering practices shape the network.</li>
           <li>Sources: <a href="https://www.loc.gov/collections/chronicling-america/">Library of Congress, Chronicling America</a>; <a href="authority.json">publication-city authority with catalog links</a>; <a href="https://github.com/PublicaMundi/MappingAPI/blob/master/data/geojson/us-states.json">state outline geometry</a>; <a href="../research/METHOD.md">project methodology</a>. Alaska and the U.S. Virgin Islands have separate insets. No protest sites are inferred from publisher addresses.</li>
         </ul>
@@ -89,6 +89,6 @@
   </main>
   <footer><a href="../">Return to the full events table and annual counts.</a> · <a href="../events_final.csv">Download original CSV.</a></footer>
 </div>
-<script type="module" src="network.mjs?v=provenance-20261216"></script>
+<script type="module" src="network.mjs?v=verified-20261216"></script>
 </body>
 </html>

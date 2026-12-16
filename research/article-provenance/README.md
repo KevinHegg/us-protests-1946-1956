@@ -1,6 +1,6 @@
 # Article-source research pilot
 
-The first pass covers all 137 event clusters containing at least two publication cities, comprising 311 distinct cited newspaper pages. On 2026-12-16 the existing **representative excerpts** for all 137 clusters were screened for potential credits. Nine clusters have provisional leads; one adjacent-article credit was excluded; two independent archived newspaper texts match a representative excerpt. The source scan viewer was blocked by security verification. **Zero target pages have been visually reviewed or re-OCRed**, and no mapped shared-source relationship is verified.
+The first pass covers all 137 event clusters containing at least two publication cities, comprising 311 distinct cited newspaper pages. On 2026-12-16 the existing **representative excerpts** for all 137 clusters were screened for potential credits. Nine clusters have provisional leads; one adjacent-article credit was excluded; two independent archived newspaper texts match a representative excerpt. The source scan viewer was initially blocked by security verification. After the user completed verification, four original pages were visually reviewed and their article openings re-OCRed (one original JP2 and three magnified viewer screenshots). Two mapped article pairs now have verified United Press attribution and matching text. Direct bulk retrieval of other JP2/ALTO files returned HTTP 403; the remaining 307 pages await OCR and visual review. The viewer also reports unusually slow performance.
 
 ## Workflow
 
@@ -15,7 +15,7 @@ The first pass covers all 137 event clusters containing at least two publication
 
    The output contains the exact crop used and raw machine OCR from it. It is labeled **machine OCR pending visual review**, not verified.
 5. A reviewer checks the crop against the target article and transcribes source wording exactly. Record article genre, literal source credit, normalized credit only when certain, byline, dateline, article-boundary evidence, crop URL, and explanatory note. Possible categories include wire service, explicit newspaper attribution (including scissors-and-paste), syndicated feature/photo, byline, letter/statement, and unresolved credit. A byline alone does not imply independent reporting; the absence of a visible credit does not demonstrate original reporting.
-6. Publish reviewable evidence in [provenance.json](../../newspaper-network/provenance.json) with `eventKey`, `pageKey`, `category`, `credit`, `note`, `cropUrl`, and `status: "scan_verified"` only after visual confirmation. The current map supports page evidence and cluster filters; it does not draw transmission links. Before adding any pair-level transmission visualization, require article-specific evidence on both original pages, matching text (or explicit reprint attribution), and a documented relationship. Keep direction unknown unless there is explicit directional evidence.
+6. Publish reviewable evidence in [provenance.json](../../newspaper-network/provenance.json) with `eventKey`, `pageKey`, `category`, `credit`, `note`, `cropUrl`, and `status: "scan_verified"` only after visual confirmation. The map supports page evidence, cluster filters, and a verified-only shared-source view. Populate verifiedPairs only where both pages have scan-reviewed article-specific evidence, a documented matching normalized source, matching text (or explicit reprint attribution), and an explanatory relationship note. The verified filter does not infer connections to other pages in that cluster. Direction remains unknown; common wire copy does not establish newspaper-to-newspaper transmission.
 
 ## Independent archival comparisons
 
@@ -23,3 +23,10 @@ The first pass covers all 137 event clusters containing at least two publication
 - *Charlevoix County Herald*, April 25, 1947, p. 2: its [archival text/PDF](https://w.jvdl.info/newspapers/CHARLEVOIX%20COUNTY%20HERALD%201902-05-23%20thru%201953-07-24/CHARLEVOIX%20COUNTY%20HERALD%201943-01-01%20thru%201953-07-24/1947-04-25.pdf#page=2) has a matching caption. The Western Newspaper Union credit appears on the same page; the association with this particular picture needs visual confirmation.
 
 Both comparators are independent archival **text** matches; neither is a re-OCRed target scan. The existing excerpt may extend into an adjacent article, as the excluded LPA cue demonstrates. The map's co-coverage lines must not be interpreted as transmission.
+
+## First reviewed pairs
+
+- January 10, 1946: Washington Daily News, p. 2 and Waterbury Democrat, p. 1. Different headlines, same United Press article opening and following paragraph.
+- April 16, 1946: Washington Daily News, p. 10 and Waterbury Democrat, p. 4. United Press byline and UP dateline respectively; closely matching article text.
+
+Small header crops are linked in the evidence JSON. All credits were checked visually after running Tesseract 5 on the crops; the machine transcription of the credit is retained with the crop checksum and capture method.

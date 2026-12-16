@@ -1,4 +1,4 @@
-import {prepareEvents, filterEvents, summarize, attachProvenance, filterEvidence, evidenceLabels} from './network-core.mjs?v=provenance-20261216';
+import {prepareEvents, filterEvents, summarize, attachProvenance, filterEvidence, evidenceLabels} from './network-core.mjs?v=verified-20261216';
 const $=id=>document.getElementById(id), fmt=n=>n.toLocaleString('en-US');
 const SVG='http://www.w3.org/2000/svg';
 function elt(tag, cls, txt){const el=document.createElement(tag);if(cls)el.className=cls;if(txt!==undefined)el.textContent=txt;return el;}
@@ -36,7 +36,7 @@ function renderMap(){
     const hit=svg('path',{d,class:'link-hit','data-edge':e.key,'aria-label':e.a+' and '+e.b+': '+e.events.length+' shared event clusters'},group);
     const title=svg('title',{},hit);title.textContent=e.a+' ↔ '+e.b+' · '+e.events.length+' shared event cluster'+(e.events.length===1?'':'s');
     hit.addEventListener('click',()=>pickEdge(e.key));
-    svg('path',{d,class:'net-link'+($('evidence').value!=='all'?' lead-filter':'')+(isSelected?' selected':focus?' focused':selection?' faded':''),'stroke-width':lineWidth(e)},group);
+    svg('path',{d,class:'net-link'+($('evidence').value==='verified'?' verified-link':$('evidence').value!=='all'?' lead-filter':'')+(isSelected?' selected':focus?' focused':selection?' faded':''),'stroke-width':lineWidth(e)},group);
   }
   const sorted=[...visibleCities].sort((a,b)=>b.events.length-a.events.length||a.name.localeCompare(b.name));
   for(const c of sorted){
@@ -95,9 +95,10 @@ function eventList(container,events,cityNames){
         const item=elt('div','research-item');
         item.append(elt('span','evidence-label',evidenceLabels[o.category]+' · '+(o.status==='scan_verified'?'Scan reviewed':o.status==='excerpt_rejected_adjacent'?'Excluded OCR cue':'Unverified OCR cue')));
         item.append(external(source.title+' · '+source.date+' · p. '+source.page+' ↗',source.url));
+        if(o.headline)item.append(elt('p','',o.headline));
         item.append(elt('p','','“'+o.credit+'”'));
         item.append(elt('p','evidence-note',o.note));
-        if(o.cropUrl)item.append(external('Review scan crop ↗',o.cropUrl));
+        if(o.cropUrl)item.append(external('Review re-OCRed scan crop ↗',o.cropUrl));
         research.append(item);
       }
       for(const c of e.comparators || []){
@@ -122,7 +123,8 @@ function renderDetails(){
   $('clear-selection').hidden=!(node||edge);
   if(edge){
     $('detail-title').textContent=edge.a+' ↔ '+edge.b;
-    $('detail-sub').textContent='Undirected co-coverage in '+fmt(edge.events.length)+' distinct event cluster'+(edge.events.length===1?'':'s')+'.';
+    $('detail-sub').textContent='Undirected '+($('evidence').value==='verified'?'verified shared-source coverage':'co-coverage')+' in '+fmt(edge.events.length)+' distinct event cluster'+(edge.events.length===1?'':'s')+'.';
+    if(edge.verifiedPairs.length){const evidence=elt('div','research-evidence');evidence.append(elt('strong','',fmt(edge.verifiedPairs.length)+' verified article-pair relationship'+(edge.verifiedPairs.length===1?'':'s')));for(const p of edge.verifiedPairs)evidence.append(elt('p','',p.eventKey.split('|')[0]+' · '+p.source+' · '+p.note));box.append(evidence);}
     const keys=elt('div','key-links');
     for(const name of [edge.a,edge.b]){const b=elt('button','',name);b.addEventListener('click',()=>pickCity(name));keys.append(b);}box.append(keys);
     box.append(elt('h3','subheading','Representative-page OCR and source pages'));
@@ -171,9 +173,9 @@ function refresh(){
   $('year').setAttribute('aria-valuetext',cum&&!first?(quarter?'1946 Q1 to ':'1946 to ')+period:period);
   const temporal=filterEvents(allEvents,year,cum,$('found').value,quarter);
   const filtered=filterEvidence(temporal,$('evidence').value);
-  summary=summarize(filtered);
+  summary=summarize(filtered,{verifiedOnly:$('evidence').value==='verified'});
   $('lead-count').textContent=fmt(filterEvidence(temporal,'leads').length);
-  $('evidence-note').textContent=$('evidence').value==='all'?'Every line is co-coverage, not an inferred transmission route.':'Dashed lines show co-coverage in clusters with matching article-source leads; they do not establish that both newspapers used that source.';
+  $('evidence-note').textContent=$('evidence').value==='all'?'Every line is co-coverage, not an inferred transmission route.':$('evidence').value==='verified'?'Solid green lines show only article pairs with a verified shared source. They do not establish the direction of transmission.':'Dashed lines show co-coverage in clusters with matching article-source leads; they do not establish that both newspapers used that source.';
   visibleEdges=[...summary.edges.values()].filter(e=>e.events.length>=minimum&&geo.points[e.a]&&geo.points[e.b]);
   const linked=new Set(visibleEdges.flatMap(e=>[e.a,e.b]));
   visibleCities=[...summary.cities.values()].filter(c=>geo.points[c.name]&&(!$('connected').checked||linked.has(c.name)));
@@ -209,10 +211,10 @@ $('clear-selection').addEventListener('click',clearSelection);
 $('play').addEventListener('click',play);
 $('reset').addEventListener('click',()=>{stopPlay();configureTimeline('quarter',{year:LAST_YEAR,quarter:4});$('cumulative').checked=true;$('connected').checked=false;$('found').value='all';$('evidence').value='all';$('minimum').value='1';$('search-city').value='';selectedCity=null;selectedEdge=null;resetView();refresh();});
 try{
-  const [data,a,g,provenance]=await Promise.all([safeFetch('../events_final.json'),safeFetch('authority.json'),safeFetch('geometry.json'),safeFetch('provenance.json?v=provenance-20261216')]);authority=a;geo=g;
+  const [data,a,g,provenance]=await Promise.all([safeFetch('../events_final.json'),safeFetch('authority.json'),safeFetch('geometry.json'),safeFetch('provenance.json?v=verified-20261216')]);authority=a;geo=g;
   allEvents=attachProvenance(prepareEvents(data.events,authority),provenance);const audit=summarize(allEvents);
   const scope=provenance.scope;
-  $('pilot-status').textContent=fmt(scope.scanReviewedPages)+' of '+fmt(scope.priorityPages)+' priority pages scan-reviewed · '+fmt(scope.screenedRepresentativeExcerpts)+' representative excerpts screened · '+fmt(provenance.comparators.length)+' independent archival text matches · '+fmt(provenance.verifiedPairs.length)+' verified shared-source relationships';
+  $('pilot-status').textContent=fmt(scope.scanReviewedPages)+' of '+fmt(scope.priorityPages)+' priority pages scan-reviewed · '+fmt(scope.screenedRepresentativeExcerpts)+' representative excerpts screened · '+fmt(provenance.comparators.length)+' independent archival text matches · '+fmt(provenance.verifiedPairs.length)+' verified article-pair relationships';
   $('pilot-method').textContent=scope.method;
   $('audit').textContent='Full-corpus audit: '+fmt(audit.rawCount)+' original URL entries; '+fmt(audit.duplicates)+' duplicate entries within event clusters; '+fmt(audit.pageCount)+' mapped event–page citations; '+fmt(audit.unresolved)+' unresolved entries. '+fmt(audit.titleCount)+' newspaper titles across '+fmt(audit.cities.size)+' publication cities.';
   setupMap();resetView();refresh();$('loading').hidden=true;$('content').hidden=false;

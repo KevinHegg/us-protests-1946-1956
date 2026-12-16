@@ -30,3 +30,5 @@ input[type=range]{width:100%;margin:8px 0 0;accent-color:var(--accent);cursor:po
 .research-item>a,.evidence-label{display:block;overflow-wrap:anywhere}
 .evidence-label{font-weight:700;color:var(--sample);margin-bottom:3px;font-size:.76rem}
 .research-item p{font-size:.82rem;margin:3px 0}
+
+.net-link.verified-link{stroke:var(--sample);opacity:.83}.net-link.verified-link.focused,.net-link.verified-link.selected{opacity:1}.net-link.verified-link.faded{opacity:.06}
