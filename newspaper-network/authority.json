@@ -1,0 +1,1050 @@
+{
+  "description": "Publication-city authority keyed by Library of Congress Control Number (LCCN). Titles and publication places are drawn from the project's Chronicling America titles; eight LCCNs appearing only in corroborating URLs were resolved using LOC catalog records. Coordinates are approximate municipal centers, not street addresses or protest sites. Catalog links support review.",
+  "locations": {
+    "Springfield, MA": {
+      "name": "Springfield, MA",
+      "lat": 42.1,
+      "lon": -72.59
+    },
+    "East Liverpool, OH": {
+      "name": "East Liverpool, OH",
+      "lat": 40.62,
+      "lon": -80.58
+    },
+    "Toledo, OH": {
+      "name": "Toledo, OH",
+      "lat": 41.65,
+      "lon": -83.54
+    },
+    "Washington, DC": {
+      "name": "Washington, DC",
+      "lat": 38.9,
+      "lon": -77.04
+    },
+    "Waterbury, CT": {
+      "name": "Waterbury, CT",
+      "lat": 41.56,
+      "lon": -73.04
+    },
+    "Detroit, MI": {
+      "name": "Detroit, MI",
+      "lat": 42.33,
+      "lon": -83.05
+    },
+    "Wilmington, NC": {
+      "name": "Wilmington, NC",
+      "lat": 34.23,
+      "lon": -77.95
+    },
+    "Henderson, NC": {
+      "name": "Henderson, NC",
+      "lat": 36.33,
+      "lon": -78.4
+    },
+    "Lincolnton, NC": {
+      "name": "Lincolnton, NC",
+      "lat": 35.47,
+      "lon": -81.25
+    },
+    "Akron, OH": {
+      "name": "Akron, OH",
+      "lat": 41.08,
+      "lon": -81.52
+    },
+    "Los Angeles, CA": {
+      "name": "Los Angeles, CA",
+      "lat": 34.05,
+      "lon": -118.24
+    },
+    "Seward, AK": {
+      "name": "Seward, AK",
+      "lat": 60.1,
+      "lon": -149.44
+    },
+    "Oakwood, OH": {
+      "name": "Oakwood, OH",
+      "lat": 39.73,
+      "lon": -84.17
+    },
+    "Ypsilanti, MI": {
+      "name": "Ypsilanti, MI",
+      "lat": 42.24,
+      "lon": -83.61
+    },
+    "Dayton, OH": {
+      "name": "Dayton, OH",
+      "lat": 39.76,
+      "lon": -84.19
+    },
+    "Hardin, MT": {
+      "name": "Hardin, MT",
+      "lat": 45.73,
+      "lon": -107.61
+    },
+    "Pittsburgh, PA": {
+      "name": "Pittsburgh, PA",
+      "lat": 40.44,
+      "lon": -80
+    },
+    "Minneapolis, MN": {
+      "name": "Minneapolis, MN",
+      "lat": 44.98,
+      "lon": -93.27
+    },
+    "Key West, FL": {
+      "name": "Key West, FL",
+      "lat": 24.56,
+      "lon": -81.78
+    },
+    "Pascagoula, MS": {
+      "name": "Pascagoula, MS",
+      "lat": 30.37,
+      "lon": -88.56
+    },
+    "Hagerstown, MD": {
+      "name": "Hagerstown, MD",
+      "lat": 39.64,
+      "lon": -77.72
+    },
+    "St. Paul, MN": {
+      "name": "St. Paul, MN",
+      "lat": 44.95,
+      "lon": -93.09
+    },
+    "New Haven, CT": {
+      "name": "New Haven, CT",
+      "lat": 41.31,
+      "lon": -72.92
+    },
+    "Helena, MT": {
+      "name": "Helena, MT",
+      "lat": 46.59,
+      "lon": -112.04
+    },
+    "Bluffton, OH": {
+      "name": "Bluffton, OH",
+      "lat": 40.89,
+      "lon": -83.89
+    },
+    "Chicago, IL": {
+      "name": "Chicago, IL",
+      "lat": 41.88,
+      "lon": -87.63
+    },
+    "Atlanta, GA": {
+      "name": "Atlanta, GA",
+      "lat": 33.75,
+      "lon": -84.39
+    },
+    "Jackson, MS": {
+      "name": "Jackson, MS",
+      "lat": 32.3,
+      "lon": -90.18
+    },
+    "Juneau, AK": {
+      "name": "Juneau, AK",
+      "lat": 58.3,
+      "lon": -134.42
+    },
+    "Greenbelt, MD": {
+      "name": "Greenbelt, MD",
+      "lat": 39,
+      "lon": -76.88
+    },
+    "O’Neill, NE": {
+      "name": "O’Neill, NE",
+      "lat": 42.46,
+      "lon": -98.65
+    },
+    "Hartford, CT": {
+      "name": "Hartford, CT",
+      "lat": 41.77,
+      "lon": -72.67
+    },
+    "Omaha, NE": {
+      "name": "Omaha, NE",
+      "lat": 41.26,
+      "lon": -95.94
+    },
+    "St. Ignatius, MT": {
+      "name": "St. Ignatius, MT",
+      "lat": 47.32,
+      "lon": -114.1
+    },
+    "Gary, IN": {
+      "name": "Gary, IN",
+      "lat": 41.59,
+      "lon": -87.35
+    },
+    "Brooksville, FL": {
+      "name": "Brooksville, FL",
+      "lat": 28.56,
+      "lon": -82.39
+    },
+    "Pomeroy, OH": {
+      "name": "Pomeroy, OH",
+      "lat": 39.03,
+      "lon": -82.03
+    },
+    "Williamson, WV": {
+      "name": "Williamson, WV",
+      "lat": 37.67,
+      "lon": -82.28
+    },
+    "Cleveland, OH": {
+      "name": "Cleveland, OH",
+      "lat": 41.5,
+      "lon": -81.69
+    },
+    "Lexington, MS": {
+      "name": "Lexington, MS",
+      "lat": 33.11,
+      "lon": -90.05
+    },
+    "Seattle, WA": {
+      "name": "Seattle, WA",
+      "lat": 47.61,
+      "lon": -122.33
+    },
+    "Little Rock, AR": {
+      "name": "Little Rock, AR",
+      "lat": 34.75,
+      "lon": -92.29
+    },
+    "Nome, AK": {
+      "name": "Nome, AK",
+      "lat": 64.5,
+      "lon": -165.41
+    },
+    "Camas, MT": {
+      "name": "Camas, MT",
+      "lat": 47.61,
+      "lon": -114.67
+    },
+    "Bisbee, AZ": {
+      "name": "Bisbee, AZ",
+      "lat": 31.45,
+      "lon": -109.93
+    },
+    "Groton, CT": {
+      "name": "Groton, CT",
+      "lat": 41.35,
+      "lon": -72.08
+    },
+    "Columbia Falls, MT": {
+      "name": "Columbia Falls, MT",
+      "lat": 48.37,
+      "lon": -114.18
+    },
+    "Butte, MT": {
+      "name": "Butte, MT",
+      "lat": 46,
+      "lon": -112.53
+    },
+    "Christiansted, VI": {
+      "name": "Christiansted, VI",
+      "lat": 17.75,
+      "lon": -64.7
+    },
+    "Jacksonville, FL": {
+      "name": "Jacksonville, FL",
+      "lat": 30.33,
+      "lon": -81.66
+    },
+    "Wolf Point, MT": {
+      "name": "Wolf Point, MT",
+      "lat": 48.09,
+      "lon": -105.64
+    },
+    "Tucson, AZ": {
+      "name": "Tucson, AZ",
+      "lat": 32.22,
+      "lon": -110.97
+    },
+    "East Hartford, CT": {
+      "name": "East Hartford, CT",
+      "lat": 41.76,
+      "lon": -72.64
+    },
+    "Rockville, MD": {
+      "name": "Rockville, MD",
+      "lat": 39.08,
+      "lon": -77.15
+    },
+    "Phoenix, AZ": {
+      "name": "Phoenix, AZ",
+      "lat": 33.45,
+      "lon": -112.07
+    },
+    "Fairport Harbor, OH": {
+      "name": "Fairport Harbor, OH",
+      "lat": 41.75,
+      "lon": -81.27
+    },
+    "Milford, DE": {
+      "name": "Milford, DE",
+      "lat": 38.91,
+      "lon": -75.43
+    },
+    "Caldwell, OH": {
+      "name": "Caldwell, OH",
+      "lat": 39.75,
+      "lon": -81.52
+    },
+    "Savannah, GA": {
+      "name": "Savannah, GA",
+      "lat": 32.08,
+      "lon": -81.1
+    },
+    "Miami, FL": {
+      "name": "Miami, FL",
+      "lat": 25.76,
+      "lon": -80.19
+    },
+    "Port Clinton, OH": {
+      "name": "Port Clinton, OH",
+      "lat": 41.51,
+      "lon": -82.94
+    },
+    "Kodiak, AK": {
+      "name": "Kodiak, AK",
+      "lat": 57.79,
+      "lon": -152.41
+    },
+    "Oakland, MD": {
+      "name": "Oakland, MD",
+      "lat": 39.41,
+      "lon": -79.41
+    },
+    "Boston, MA": {
+      "name": "Boston, MA",
+      "lat": 42.36,
+      "lon": -71.06
+    },
+    "Augusta, GA": {
+      "name": "Augusta, GA",
+      "lat": 33.47,
+      "lon": -81.97
+    },
+    "Marysville, OH": {
+      "name": "Marysville, OH",
+      "lat": 40.24,
+      "lon": -83.37
+    },
+    "Laurel, MT": {
+      "name": "Laurel, MT",
+      "lat": 45.67,
+      "lon": -108.77
+    },
+    "London, OH": {
+      "name": "London, OH",
+      "lat": 39.89,
+      "lon": -83.45
+    },
+    "Lewiston, ME": {
+      "name": "Lewiston, ME",
+      "lat": 44.1,
+      "lon": -70.21
+    },
+    "Dunn, NC": {
+      "name": "Dunn, NC",
+      "lat": 35.31,
+      "lon": -78.61
+    },
+    "Indianapolis, IN": {
+      "name": "Indianapolis, IN",
+      "lat": 39.77,
+      "lon": -86.16
+    },
+    "Tabor City, NC": {
+      "name": "Tabor City, NC",
+      "lat": 34.15,
+      "lon": -78.88
+    },
+    "Accomac, VA": {
+      "name": "Accomac, VA",
+      "lat": 37.72,
+      "lon": -75.67
+    },
+    "Quincy, FL": {
+      "name": "Quincy, FL",
+      "lat": 30.59,
+      "lon": -84.58
+    },
+    "Columbus, OH": {
+      "name": "Columbus, OH",
+      "lat": 39.96,
+      "lon": -83
+    },
+    "Newport, RI": {
+      "name": "Newport, RI",
+      "lat": 41.49,
+      "lon": -71.31
+    },
+    "Chapel Hill, NC": {
+      "name": "Chapel Hill, NC",
+      "lat": 35.91,
+      "lon": -79.05
+    },
+    "Poplar, MT": {
+      "name": "Poplar, MT",
+      "lat": 48.11,
+      "lon": -105.19
+    },
+    "Great Falls, MT": {
+      "name": "Great Falls, MT",
+      "lat": 47.5,
+      "lon": -111.3
+    },
+    "Charlotte Amalie, VI": {
+      "name": "Charlotte Amalie, VI",
+      "lat": 18.34,
+      "lon": -64.93
+    },
+    "Sitka, AK": {
+      "name": "Sitka, AK",
+      "lat": 57.05,
+      "lon": -135.33
+    },
+    "Roanoke, VA": {
+      "name": "Roanoke, VA",
+      "lat": 37.27,
+      "lon": -79.94
+    },
+    "Fairbanks, AK": {
+      "name": "Fairbanks, AK",
+      "lat": 64.84,
+      "lon": -147.72
+    },
+    "Manteo, NC": {
+      "name": "Manteo, NC",
+      "lat": 35.91,
+      "lon": -75.68
+    },
+    "Harlem, MT": {
+      "name": "Harlem, MT",
+      "lat": 48.53,
+      "lon": -108.78
+    },
+    "Clintwood, VA": {
+      "name": "Clintwood, VA",
+      "lat": 37.15,
+      "lon": -82.45
+    },
+    "Browning, MT": {
+      "name": "Browning, MT",
+      "lat": 48.56,
+      "lon": -113.01
+    },
+    "Durant, MS": {
+      "name": "Durant, MS",
+      "lat": 33.08,
+      "lon": -89.86
+    },
+    "Wrangell, AK": {
+      "name": "Wrangell, AK",
+      "lat": 56.47,
+      "lon": -132.38
+    },
+    "Jacksonville, NC": {
+      "name": "Jacksonville, NC",
+      "lat": 34.75,
+      "lon": -77.43
+    },
+    "New York, NY": {
+      "name": "New York, NY",
+      "lat": 40.71,
+      "lon": -74
+    }
+  },
+  "publications": {
+    "42047197": {
+      "title": "United automobile worker",
+      "city": "Detroit, MI",
+      "catalog": "https://www.loc.gov/item/42047197/"
+    },
+    "56022775": {
+      "title": "Trainman news",
+      "city": "Indianapolis, IN",
+      "catalog": "https://www.loc.gov/item/56022775/"
+    },
+    "2010270509": {
+      "title": "The frontier",
+      "city": "O’Neill, NE",
+      "catalog": "https://www.loc.gov/item/2010270509/"
+    },
+    "sn83020847": {
+      "title": "Springfield weekly Republican",
+      "city": "Springfield, MA",
+      "catalog": "https://www.loc.gov/item/sn83020847/"
+    },
+    "sn78000533": {
+      "title": "The potters herald",
+      "city": "East Liverpool, OH",
+      "catalog": "https://www.loc.gov/item/sn78000533/"
+    },
+    "sn82007637": {
+      "title": "Toledo union journal",
+      "city": "Toledo, OH",
+      "catalog": "https://www.loc.gov/item/sn82007637/"
+    },
+    "sn83045462": {
+      "title": "Evening star",
+      "city": "Washington, DC",
+      "catalog": "https://www.loc.gov/item/sn83045462/"
+    },
+    "sn82016181": {
+      "title": "The Washington daily news",
+      "city": "Washington, DC",
+      "catalog": "https://www.loc.gov/item/sn82016181/"
+    },
+    "sn82014085": {
+      "title": "The Waterbury Democrat",
+      "city": "Waterbury, CT",
+      "catalog": "https://www.loc.gov/item/sn82014085/"
+    },
+    "sn88063294": {
+      "title": "Detroit evening times",
+      "city": "Detroit, MI",
+      "catalog": "https://www.loc.gov/item/sn88063294/"
+    },
+    "sn92063852": {
+      "title": "The Detroit tribune",
+      "city": "Detroit, MI",
+      "catalog": "https://www.loc.gov/item/sn92063852/"
+    },
+    "sn83045399": {
+      "title": "Românul American",
+      "city": "Detroit, MI",
+      "catalog": "https://www.loc.gov/item/sn83045399/"
+    },
+    "sn78002169": {
+      "title": "The Wilmington morning star",
+      "city": "Wilmington, NC",
+      "catalog": "https://www.loc.gov/item/sn78002169/"
+    },
+    "sn91068401": {
+      "title": "Henderson daily dispatch",
+      "city": "Henderson, NC",
+      "catalog": "https://www.loc.gov/item/sn91068401/"
+    },
+    "sn93065779": {
+      "title": "The Lincoln Times",
+      "city": "Lincolnton, NC",
+      "catalog": "https://www.loc.gov/item/sn93065779/"
+    },
+    "sn78003992": {
+      "title": "Summit County labor news",
+      "city": "Akron, OH",
+      "catalog": "https://www.loc.gov/item/sn78003992/"
+    },
+    "sn82016196": {
+      "title": "California eagle",
+      "city": "Los Angeles, CA",
+      "catalog": "https://www.loc.gov/item/sn82016196/"
+    },
+    "sn98059776": {
+      "title": "The Seward polaris",
+      "city": "Seward, AK",
+      "catalog": "https://www.loc.gov/item/sn98059776/"
+    },
+    "sn88077215": {
+      "title": "The Oakwood press",
+      "city": "Oakwood, OH",
+      "catalog": "https://www.loc.gov/item/sn88077215/",
+      "note": "Oakwood (Dayton), Ohio, represented at Oakwood."
+    },
+    "sn97063183": {
+      "title": "The Ypsilanti daily press",
+      "city": "Ypsilanti, MI",
+      "catalog": "https://www.loc.gov/item/sn97063183/"
+    },
+    "sn84024221": {
+      "title": "The daily bulletin",
+      "city": "Dayton, OH",
+      "catalog": "https://www.loc.gov/item/sn84024221/"
+    },
+    "sn88077226": {
+      "title": "The Ohio daily-express",
+      "city": "Dayton, OH",
+      "catalog": "https://www.loc.gov/item/sn88077226/"
+    },
+    "sn88077225": {
+      "title": "The daily express",
+      "city": "Dayton, OH",
+      "catalog": "https://www.loc.gov/item/sn88077225/"
+    },
+    "sn86075229": {
+      "title": "The Hardin tribune-herald",
+      "city": "Hardin, MT",
+      "catalog": "https://www.loc.gov/item/sn86075229/"
+    },
+    "sn85055101": {
+      "title": "Amerikanski srbobran",
+      "city": "Pittsburgh, PA",
+      "catalog": "https://www.loc.gov/item/sn85055101/",
+      "note": "Pittsburg and Pittsburgh refer to the same city."
+    },
+    "sn83016844": {
+      "title": "Twin City observer",
+      "city": "Minneapolis, MN",
+      "catalog": "https://www.loc.gov/item/sn83016844/"
+    },
+    "sn83025247": {
+      "title": "Minneapolis spokesman",
+      "city": "Minneapolis, MN",
+      "catalog": "https://www.loc.gov/item/sn83025247/"
+    },
+    "sn83016244": {
+      "title": "The Key West citizen",
+      "city": "Key West, FL",
+      "catalog": "https://www.loc.gov/item/sn83016244/"
+    },
+    "sn87065528": {
+      "title": "The Chronicle-star combined with the Moss Point advertiser",
+      "city": "Pascagoula, MS",
+      "catalog": "https://www.loc.gov/item/sn87065528/"
+    },
+    "sn87065530": {
+      "title": "The Chronicle star the Moss Point advertiser",
+      "city": "Pascagoula, MS",
+      "catalog": "https://www.loc.gov/item/sn87065530/",
+      "note": "Catalog lists Pascagoula and Moss Point; represented by the first named publication city for this aggregate map."
+    },
+    "sn89060185": {
+      "title": "The Globe-independent",
+      "city": "Hagerstown, MD",
+      "catalog": "https://www.loc.gov/item/sn89060185/"
+    },
+    "sn83016804": {
+      "title": "St. Paul recorder",
+      "city": "St. Paul, MN",
+      "catalog": "https://www.loc.gov/item/sn83016804/"
+    },
+    "sn92060454": {
+      "title": "The union times",
+      "city": "New Haven, CT",
+      "catalog": "https://www.loc.gov/item/sn92060454/"
+    },
+    "sn86075189": {
+      "title": "The People's voice",
+      "city": "Helena, MT",
+      "catalog": "https://www.loc.gov/item/sn86075189/"
+    },
+    "sn87076554": {
+      "title": "The Bluffton news",
+      "city": "Bluffton, OH",
+      "catalog": "https://www.loc.gov/item/sn87076554/"
+    },
+    "sn87062321": {
+      "title": "The Chicago star",
+      "city": "Chicago, IL",
+      "catalog": "https://www.loc.gov/item/sn87062321/"
+    },
+    "sn82015060": {
+      "title": "The Illinois standard",
+      "city": "Chicago, IL",
+      "catalog": "https://www.loc.gov/item/sn82015060/"
+    },
+    "sn91055455": {
+      "title": "Chicago world",
+      "city": "Chicago, IL",
+      "catalog": "https://www.loc.gov/item/sn91055455/"
+    },
+    "sn82015425": {
+      "title": "Atlanta daily world",
+      "city": "Atlanta, GA",
+      "catalog": "https://www.loc.gov/item/sn82015425/"
+    },
+    "sn79000083": {
+      "title": "Jackson advocate",
+      "city": "Jackson, MS",
+      "catalog": "https://www.loc.gov/item/sn79000083/"
+    },
+    "sn87065258": {
+      "title": "The Mississippi enterprise",
+      "city": "Jackson, MS",
+      "catalog": "https://www.loc.gov/item/sn87065258/"
+    },
+    "sn83045499": {
+      "title": "The daily Alaska empire",
+      "city": "Juneau, AK",
+      "catalog": "https://www.loc.gov/item/sn83045499/"
+    },
+    "sn89061521": {
+      "title": "Greenbelt cooperator",
+      "city": "Greenbelt, MD",
+      "catalog": "https://www.loc.gov/item/sn89061521/"
+    },
+    "sn89061522": {
+      "title": "Greenbelt News Review",
+      "city": "Greenbelt, MD",
+      "catalog": "https://www.loc.gov/item/sn89061522/"
+    },
+    "sn92051342": {
+      "title": "Hartford chronicle",
+      "city": "Hartford, CT",
+      "catalog": "https://www.loc.gov/item/sn92051342/"
+    },
+    "sn92051343": {
+      "title": "New England bulletin",
+      "city": "Hartford, CT",
+      "catalog": "https://www.loc.gov/item/sn92051343/"
+    },
+    "sn93062828": {
+      "title": "The Omaha guide",
+      "city": "Omaha, NE",
+      "catalog": "https://www.loc.gov/item/sn93062828/"
+    },
+    "sn84036106": {
+      "title": "St. Ignatius post",
+      "city": "St. Ignatius, MT",
+      "catalog": "https://www.loc.gov/item/sn84036106/"
+    },
+    "sn86058053": {
+      "title": "The Gary American",
+      "city": "Gary, IN",
+      "catalog": "https://www.loc.gov/item/sn86058053/"
+    },
+    "sn98026438": {
+      "title": "The Brooksville sun",
+      "city": "Brooksville, FL",
+      "catalog": "https://www.loc.gov/item/sn98026438/"
+    },
+    "sn95047246": {
+      "title": "The Brooksville journal",
+      "city": "Brooksville, FL",
+      "catalog": "https://www.loc.gov/item/sn95047246/"
+    },
+    "sn91069201": {
+      "title": "Ohio Waisenfreund",
+      "city": "Pomeroy, OH",
+      "catalog": "https://www.loc.gov/item/sn91069201/"
+    },
+    "sn86092084": {
+      "title": "The Mingo republican",
+      "city": "Williamson, WV",
+      "catalog": "https://www.loc.gov/item/sn86092084/"
+    },
+    "sn83035274": {
+      "title": "Siebenbürgisch-Amerikanisches Volksblatt",
+      "city": "Cleveland, OH",
+      "catalog": "https://www.loc.gov/item/sn83035274/"
+    },
+    "sn84024271": {
+      "title": "The Lexington advertiser",
+      "city": "Lexington, MS",
+      "catalog": "https://www.loc.gov/item/sn84024271/"
+    },
+    "sn86071999": {
+      "title": "The Northwest times",
+      "city": "Seattle, WA",
+      "catalog": "https://www.loc.gov/item/sn86071999/"
+    },
+    "sn87093377": {
+      "title": "The Northwest enterprise",
+      "city": "Seattle, WA",
+      "catalog": "https://www.loc.gov/item/sn87093377/"
+    },
+    "sn87093436": {
+      "title": "Scandinavian American",
+      "city": "Seattle, WA",
+      "catalog": "https://www.loc.gov/item/sn87093436/"
+    },
+    "sn84025840": {
+      "title": "Arkansas State press",
+      "city": "Little Rock, AR",
+      "catalog": "https://www.loc.gov/item/sn84025840/"
+    },
+    "sn84020662": {
+      "title": "The Nome nugget",
+      "city": "Nome, AK",
+      "catalog": "https://www.loc.gov/item/sn84020662/"
+    },
+    "sn85053223": {
+      "title": "The Camas Hot Springs exchange",
+      "city": "Camas, MT",
+      "catalog": "https://www.loc.gov/item/sn85053223/",
+      "note": "Camas (Hot Springs area), Montana, is represented approximately."
+    },
+    "sn89070012": {
+      "title": "Brewery Gulch gazette",
+      "city": "Bisbee, AZ",
+      "catalog": "https://www.loc.gov/item/sn89070012/"
+    },
+    "sn92051356": {
+      "title": "Eastern Connecticut news",
+      "city": "Groton, CT",
+      "catalog": "https://www.loc.gov/item/sn92051356/"
+    },
+    "sn85053053": {
+      "title": "Hungry Horse news and Columbian",
+      "city": "Columbia Falls, MT",
+      "catalog": "https://www.loc.gov/item/sn85053053/"
+    },
+    "sn84027524": {
+      "title": "Hungry Horse news",
+      "city": "Columbia Falls, MT",
+      "catalog": "https://www.loc.gov/item/sn84027524/"
+    },
+    "sn86075141": {
+      "title": "Montana labor news",
+      "city": "Butte, MT",
+      "catalog": "https://www.loc.gov/item/sn86075141/"
+    },
+    "sn84037526": {
+      "title": "St. Croix avis",
+      "city": "Christiansted, VI",
+      "catalog": "https://www.loc.gov/item/sn84037526/"
+    },
+    "sn95026724": {
+      "title": "Commentator of the Community Council",
+      "city": "Jacksonville, FL",
+      "catalog": "https://www.loc.gov/item/sn95026724/"
+    },
+    "sn78000090": {
+      "title": "The Southern Jewish weekly",
+      "city": "Jacksonville, FL",
+      "catalog": "https://www.loc.gov/item/sn78000090/"
+    },
+    "sn86075271": {
+      "title": "The Herald-news",
+      "city": "Wolf Point, MT",
+      "catalog": "https://www.loc.gov/item/sn86075271/"
+    },
+    "sn82000867": {
+      "title": "The Arizona post",
+      "city": "Tucson, AZ",
+      "catalog": "https://www.loc.gov/item/sn82000867/"
+    },
+    "sn85009852": {
+      "title": "The East Hartford gazette",
+      "city": "East Hartford, CT",
+      "catalog": "https://www.loc.gov/item/sn85009852/"
+    },
+    "sn83016209": {
+      "title": "Montgomery County sentinel",
+      "city": "Rockville, MD",
+      "catalog": "https://www.loc.gov/item/sn83016209/"
+    },
+    "sn84021917": {
+      "title": "Arizona sun",
+      "city": "Phoenix, AZ",
+      "catalog": "https://www.loc.gov/item/sn84021917/"
+    },
+    "sn78001213": {
+      "title": "The Phoenix Jewish news",
+      "city": "Phoenix, AZ",
+      "catalog": "https://www.loc.gov/item/sn78001213/",
+      "note": "Phoenix identified as Arizona from the title and catalog."
+    },
+    "sn88078614": {
+      "title": "Fairport beacon",
+      "city": "Fairport Harbor, OH",
+      "catalog": "https://www.loc.gov/item/sn88078614/"
+    },
+    "sn87062224": {
+      "title": "Milford chronicle",
+      "city": "Milford, DE",
+      "catalog": "https://www.loc.gov/item/sn87062224/"
+    },
+    "sn87075277": {
+      "title": "The journal",
+      "city": "Caldwell, OH",
+      "catalog": "https://www.loc.gov/item/sn87075277/"
+    },
+    "sn89077295": {
+      "title": "The herald",
+      "city": "Savannah, GA",
+      "catalog": "https://www.loc.gov/item/sn89077295/"
+    },
+    "sn95047217": {
+      "title": "Miami citizen",
+      "city": "Miami, FL",
+      "catalog": "https://www.loc.gov/item/sn95047217/"
+    },
+    "sn83004231": {
+      "title": "The Miami times",
+      "city": "Miami, FL",
+      "catalog": "https://www.loc.gov/item/sn83004231/"
+    },
+    "sn95047211": {
+      "title": "Miami labor citizen",
+      "city": "Miami, FL",
+      "catalog": "https://www.loc.gov/item/sn95047211/"
+    },
+    "sn82001257": {
+      "title": "Diario las Américas",
+      "city": "Miami, FL",
+      "catalog": "https://www.loc.gov/item/sn82001257/",
+      "note": "Catalog lists Miami and Miami Springs; represented by the first named city."
+    },
+    "sn95047212": {
+      "title": "Labor citizen",
+      "city": "Miami, FL",
+      "catalog": "https://www.loc.gov/item/sn95047212/"
+    },
+    "sn87076742": {
+      "title": "Ottawa County news",
+      "city": "Port Clinton, OH",
+      "catalog": "https://www.loc.gov/item/sn87076742/"
+    },
+    "sn83045298": {
+      "title": "Kodiak mirror",
+      "city": "Kodiak, AK",
+      "catalog": "https://www.loc.gov/item/sn83045298/"
+    },
+    "sn88065202": {
+      "title": "The Republican",
+      "city": "Oakland, MD",
+      "catalog": "https://www.loc.gov/item/sn88065202/"
+    },
+    "sn83045863": {
+      "title": "The guardian",
+      "city": "Boston, MA",
+      "catalog": "https://www.loc.gov/item/sn83045863/"
+    },
+    "sn88071001": {
+      "title": "The Augusta courier",
+      "city": "Augusta, GA",
+      "catalog": "https://www.loc.gov/item/sn88071001/"
+    },
+    "sn85038220": {
+      "title": "The Union County journal",
+      "city": "Marysville, OH",
+      "catalog": "https://www.loc.gov/item/sn85038220/"
+    },
+    "sn86075258": {
+      "title": "Laurel Outlook",
+      "city": "Laurel, MT",
+      "catalog": "https://www.loc.gov/item/sn86075258/"
+    },
+    "sn88077521": {
+      "title": "Madison County Democrat",
+      "city": "London, OH",
+      "catalog": "https://www.loc.gov/item/sn88077521/"
+    },
+    "sn83045313": {
+      "title": "Le messager",
+      "city": "Lewiston, ME",
+      "catalog": "https://www.loc.gov/item/sn83045313/"
+    },
+    "sn88063132": {
+      "title": "The daily record",
+      "city": "Dunn, NC",
+      "catalog": "https://www.loc.gov/item/sn88063132/"
+    },
+    "sn91068761": {
+      "title": "Tabor City tribune",
+      "city": "Tabor City, NC",
+      "catalog": "https://www.loc.gov/item/sn91068761/"
+    },
+    "sn94060041": {
+      "title": "Peninsula enterprise",
+      "city": "Accomac, VA",
+      "catalog": "https://www.loc.gov/item/sn94060041/"
+    },
+    "sn95047334": {
+      "title": "Gadsden County times",
+      "city": "Quincy, FL",
+      "catalog": "https://www.loc.gov/item/sn95047334/"
+    },
+    "sn83007243": {
+      "title": "The Catholic times",
+      "city": "Columbus, OH",
+      "catalog": "https://www.loc.gov/item/sn83007243/"
+    },
+    "sn88077733": {
+      "title": "West side news",
+      "city": "Columbus, OH",
+      "catalog": "https://www.loc.gov/item/sn88077733/"
+    },
+    "sn91070618": {
+      "title": "Newport navalog",
+      "city": "Newport, RI",
+      "catalog": "https://www.loc.gov/item/sn91070618/"
+    },
+    "sn92073229": {
+      "title": "The Chapel Hill weekly",
+      "city": "Chapel Hill, NC",
+      "catalog": "https://www.loc.gov/item/sn92073229/"
+    },
+    "sn86075284": {
+      "title": "The Poplar Standard",
+      "city": "Poplar, MT",
+      "catalog": "https://www.loc.gov/item/sn86075284/"
+    },
+    "sn86075096": {
+      "title": "Montana farmer-stockman",
+      "city": "Great Falls, MT",
+      "catalog": "https://www.loc.gov/item/sn86075096/"
+    },
+    "sn86075103": {
+      "title": "Montana Oil and Mining Journal",
+      "city": "Great Falls, MT",
+      "catalog": "https://www.loc.gov/item/sn86075103/",
+      "note": "The dataset citation is dated April 20, 1946, when the catalog records publication in Great Falls, before the move to Billings in November 1951."
+    },
+    "sn84037503": {
+      "title": "The home journal",
+      "city": "Charlotte Amalie, VI",
+      "catalog": "https://www.loc.gov/item/sn84037503/"
+    },
+    "sn94050016": {
+      "title": "Daily Sitka sentinel and the arrowhead press",
+      "city": "Sitka, AK",
+      "catalog": "https://www.loc.gov/item/sn94050016/"
+    },
+    "sn98068351": {
+      "title": "The Tribune",
+      "city": "Roanoke, VA",
+      "catalog": "https://www.loc.gov/item/sn98068351/"
+    },
+    "sn84024018": {
+      "title": "Jessen's Weekly",
+      "city": "Fairbanks, AK",
+      "catalog": "https://www.loc.gov/item/sn84024018/"
+    },
+    "sn99061530": {
+      "title": "The coastland times",
+      "city": "Manteo, NC",
+      "catalog": "https://www.loc.gov/item/sn99061530/",
+      "note": "Corrected the catalog’s typographic Mnateo to Manteo."
+    },
+    "sn86075250": {
+      "title": "The Harlem News",
+      "city": "Harlem, MT",
+      "catalog": "https://www.loc.gov/item/sn86075250/"
+    },
+    "sn95079130": {
+      "title": "Dickenson County Herald",
+      "city": "Clintwood, VA",
+      "catalog": "https://www.loc.gov/item/sn95079130/"
+    },
+    "sn85053044": {
+      "title": "Browning Chief",
+      "city": "Browning, MT",
+      "catalog": "https://www.loc.gov/item/sn85053044/"
+    },
+    "sn87065228": {
+      "title": "The Durant News",
+      "city": "Durant, MS",
+      "catalog": "https://www.loc.gov/item/sn87065228/"
+    },
+    "sn94050093": {
+      "title": "The Wrangell Sentinel",
+      "city": "Wrangell, AK",
+      "catalog": "https://www.loc.gov/item/sn94050093/"
+    },
+    "sn92074061": {
+      "title": "The News and Views",
+      "city": "Jacksonville, NC",
+      "catalog": "https://www.loc.gov/item/sn92074061/"
+    },
+    "sn83045846": {
+      "title": "Der Morgen Zshurnal = Jewish Journal and Daily News",
+      "city": "New York, NY",
+      "catalog": "https://www.loc.gov/item/sn83045846/"
+    }
+  }
+}

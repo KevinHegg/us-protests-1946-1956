@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Newspaper network — U.S. Protests, 1946–1956</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,700;6..72,800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="network.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <nav aria-label="Project navigation"><a href="../">← U.S. Protests, 1946–1956</a><span>Chronicling America · Newspaper network</span></nav>
+    <h1>How the protests were reported</h1>
+    <p class="lede">Explore the geography of the newspapers that covered the events in the dataset. Connections join publication cities reporting the same clustered event.</p>
+    <p class="caution">These are newspaper locations, not protest locations. Connections indicate co-coverage in the collected pages, not a demonstrated route of syndication or transmission.</p>
+  </header>
+  <main>
+    <section class="controls" aria-label="Network filters">
+      <div class="timeline">
+        <div class="timeline-head"><label for="year">Publication year of event cluster</label><output for="year" id="year-label">1946–1956</output><button id="play" type="button" aria-label="Play timeline">▶ Play</button></div>
+        <input id="year" type="range" min="1946" max="1956" value="1956" step="1">
+        <div class="ticks"><span>1946</span><span>1948</span><span>1950</span><span>1952</span><span>1954</span><span>1956</span></div>
+      </div>
+      <div class="filter-grid">
+        <label class="check"><input type="checkbox" id="cumulative" checked> Cumulative</label>
+        <label class="check"><input type="checkbox" id="connected"> Connected cities only</label>
+        <label class="field">Found by<select id="found"><option value="all">All sources</option><option value="phrase">Phrase searches</option><option value="sample">Sample only</option></select></label>
+        <label class="field">Minimum shared events<select id="minimum"><option value="1">1 or more</option><option value="2">2 or more</option><option value="3">3 or more</option><option value="5">5 or more</option></select></label>
+        <button type="button" id="reset">Reset</button>
+      </div>
+    </section>
+    <div id="loading" role="status">Loading publication geography…</div>
+    <div id="content" hidden>
+      <div class="metrics" aria-label="Network totals">
+        <div><strong id="event-count">—</strong><span>Event clusters</span></div>
+        <div><strong id="page-count">—</strong><span>Event–page citations</span></div>
+        <div><strong id="city-count">—</strong><span>Publication cities</span></div>
+        <div><strong id="co-count">—</strong><span>Multi-city clusters</span></div>
+        <div><strong id="edge-count">—</strong><span>Visible connections</span></div>
+      </div>
+      <section id="network" class="network-card" aria-labelledby="map-label">
+        <div class="map-top"><div><h2 id="map-label">Newspaper coverage network</h2><p>Click a city or connection to investigate its source pages.</p></div><div class="map-tools" aria-label="Map zoom"><button id="zoom-out" title="Zoom out" aria-label="Zoom out">−</button><button id="zoom-in" title="Zoom in" aria-label="Zoom in">+</button><button id="zoom-reset" title="Reset map view">Reset view</button></div></div>
+        <div class="map-frame"><svg id="map" viewBox="0 0 1080 660" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Geographic graph of newspaper cities. Use the city and connection lists for a text alternative.">
+          <rect width="1080" height="660" class="sea" id="sea"/>
+          <g id="base"></g><g id="insets"><rect class="inset-frame" x="12" y="504" width="370" height="145" rx="5"/><text x="23" y="521">Alaska · inset</text><rect class="inset-frame" x="818" y="504" width="250" height="145" rx="5"/><text x="830" y="521">U.S. Virgin Islands · inset</text><text class="inset-note" x="830" y="640">Schematic location view</text></g>
+          <g id="links"></g><g id="nodes"></g><g id="labels"></g>
+        </svg><span class="map-instruction">Drag to pan when zoomed</span></div>
+        <div class="legend"><span><i class="dot"></i> City · size by distinct event clusters</span><span><i class="line"></i> Co-coverage · width by shared clusters</span><span><i class="dim"></i> No visible connection</span></div>
+        <p class="map-note">Inset distances and connection curves are schematic; current state boundaries are geographic reference only. <span id="shown-note"></span></p>
+      </section>
+      <div class="explore">
+        <section class="panel" aria-labelledby="cities-heading">
+          <div class="panel-head"><div><h2 id="cities-heading">Publication cities</h2><p>Ranked by distinct event clusters.</p></div><button id="clear-selection" hidden>Clear selection</button></div>
+          <input id="search-city" type="search" aria-label="Find a publication city" placeholder="Find a city…">
+          <div class="list" id="city-list"></div>
+        </section>
+        <section class="panel detail-panel" aria-labelledby="detail-title">
+          <div class="panel-head"><div><h2 id="detail-title">Shared coverage</h2><p id="detail-sub">Select a city or connection, or examine the strongest links.</p></div></div>
+          <div id="details"></div>
+        </section>
+      </div>
+      <details class="method">
+        <summary>Method, data and limitations</summary>
+        <ul>
+          <li>Each event cluster in <a href="../events_final.json">events_final.json</a> supplies a representative page and any corroborating page URLs. Publication titles are matched by Library of Congress Control Number (LCCN), not by fuzzy name matching. City locations are approximate municipal centers.</li>
+          <li>Links are undirected: each event cluster contributes at most one link to each unordered pair of distinct publication cities. Multiple pages by the same city add citations but not extra links or events. Same-city cross-newspaper coverage contributes to that city's totals, not a geographic connection.</li>
+          <li>To count event–page citations, the title LCCN, issue date, edition and page number identify a page. Search-query parameters are ignored; repeat URLs within an event cluster are counted once. A page reporting multiple distinct clusters can contribute to each.</li>
+          <li>The year filter uses the event cluster’s assigned date, which is based on newspaper publication dates. It is not a separately verified date of protest action. The original automated clustering and OCR limitations apply; co-coverage is evidence of a cluster, not proof that two papers reprinted the same story.</li>
+          <li>Coverage is not a census of American protests or the press. The sampled Chronicling America corpus includes overseas events, and digitization, search, and clustering practices shape the network.</li>
+          <li>Sources: <a href="https://www.loc.gov/collections/chronicling-america/">Library of Congress, Chronicling America</a>; <a href="authority.json">publication-city authority with catalog links</a>; <a href="https://github.com/PublicaMundi/MappingAPI/blob/master/data/geojson/us-states.json">state outline geometry</a>; <a href="../research/METHOD.md">project methodology</a>. Alaska and the U.S. Virgin Islands have separate insets. No protest sites are inferred from publisher addresses.</li>
+        </ul>
+        <p id="audit" class="audit"></p>
+      </details>
+    </div>
+  </main>
+  <footer><a href="../">Return to the full events table and annual counts.</a> · <a href="../events_final.csv">Download original CSV.</a></footer>
+</div>
+<script type="module" src="network.mjs"></script>
+</body>
+</html>
