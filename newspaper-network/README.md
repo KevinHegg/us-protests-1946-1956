@@ -10,3 +10,7 @@ This static GitHub Pages visualization uses the existing `../events_final.json`,
 - Modern state outlines are visual geographic context. Alaska and the U.S. Virgin Islands are separately projected/inset.
 
 To work locally, serve the repository's root (e.g. `python3 -m http.server 8000`) and visit `/newspaper-network/`. Run `node --test newspaper-network/network.test.mjs` from the repository root. If new LCCNs are added to the dataset, add their catalog metadata to authority.json and their projected city coordinates to geometry.json, then rerun the test. No build step or third-party map service is required at runtime.
+
+## Article-source research pilot (2026-12-16)
+
+Adds page-scoped provisional source-credit cues from existing OCR, independent archival text comparisons, and an evidence filter. Dashed links in filtered mode remain ordinary co-coverage, not transmission. See [the pilot workflow](../research/article-provenance/README.md), [review queue](../research/article-provenance/pilot_pages.csv), and [evidence records](provenance.json). No original target scans were reviewed or re-OCRed on this date because the page viewer required security verification; no shared sources are established between mapped newspapers.

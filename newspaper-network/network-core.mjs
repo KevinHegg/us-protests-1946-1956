@@ -76,3 +76,40 @@ export function summarize(events) {
   }
   return {events,cities,edges,pageCount,multiCity,rawCount,duplicates,unresolved,titleCount:titles.size};
 }
+
+export const evidenceLabels = Object.freeze({
+  wire_service:'Wire-service credit',
+  newspaper_credit:'Newspaper credit / scissors-and-paste candidate',
+  syndicated_feature:'Syndicated feature or caption candidate',
+  byline:'Named byline',
+  other_format:'Letter or statement candidate',
+  unclear_credit:'Unresolved credit',
+  rejected_adjacent:'Likely adjacent article — excluded'
+});
+
+export function attachProvenance(events, evidence) {
+  const indexed = new Map(events.map(e => [e.date+'|'+e.pages[0]?.key,e]));
+  for (const e of events) {
+    e.observations=[];e.comparators=[];
+  }
+  for (const o of evidence.observations || []) {
+    const e=indexed.get(o.eventKey);
+    if (!e || !e.pages.some(p=>p.key===o.pageKey)) throw Error('Unmatched evidence page: '+o.pageKey);
+    if (!Object.hasOwn(evidenceLabels,o.category)) throw Error('Unknown evidence category: '+o.category);
+    if (!['excerpt_lead','excerpt_rejected_adjacent','scan_verified'].includes(o.status)) throw Error('Unknown evidence status: '+o.status);
+    if (o.status==='scan_verified' && !(o.cropUrl && o.credit && o.note)) throw Error('Scan-verified evidence needs a reviewable crop, transcription and note');
+    e.observations.push(o);
+  }
+  for (const c of evidence.comparators || []) {
+    const e=indexed.get(c.eventKey);
+    if (!e || c.status!=='external_text_match' || !c.url) throw Error('Unmatched external comparator');
+    e.comparators.push(c);
+  }
+  return events;
+}
+
+export function filterEvidence(events, mode='all') {
+  if (mode==='all') return events;
+  return events.filter(e => (e.observations || []).some(o =>
+    ['excerpt_lead','scan_verified'].includes(o.status) && (mode==='leads' || o.category===mode)));
+}

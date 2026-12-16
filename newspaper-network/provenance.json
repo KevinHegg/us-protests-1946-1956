@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-16",
+  "scope": {
+    "multiCityClusters": 137,
+    "priorityPages": 311,
+    "screenedRepresentativeExcerpts": 137,
+    "scanReviewedPages": 0,
+    "method": "Existing machine OCR excerpts screened for credit cues; independent archival text comparators for two clusters. Original scan viewer blocked by security verification. No new OCR on original pages."
+  },
+  "observations": [
+    {
+      "eventKey": "1946-01-10|sn82016181/1946-01-10/ed-1/sp=2",
+      "pageKey": "sn82016181/1946-01-10/ed-1/sp=2",
+      "category": "wire_service",
+      "credit": "By Un.ted Press",
+      "note": "Possible United Press credit. An independent archival text copy matches the opening, but the mapped page and the other newspaper remain unreviewed.",
+      "status": "excerpt_lead"
+    },
+    {
+      "eventKey": "1946-04-16|sn82016181/1946-04-16/ed-1/sp=10",
+      "pageKey": "sn82016181/1946-04-16/ed-1/sp=10",
+      "category": "wire_service",
+      "credit": "Johnny Rebs Drive on Hannegan Ur United Press",
+      "note": "Probable United Press credit; OCR likely corrupts the preceding word.",
+      "status": "excerpt_lead"
+    },
+    {
+      "eventKey": "1946-05-24|sn83016804/1946-05-24/ed-1/sp=4",
+      "pageKey": "sn83016804/1946-05-24/ed-1/sp=4",
+      "category": "other_format",
+      "credit": "Fraternally, Elaine Roseland SOCIALIST WORKERS PARTY",
+      "note": "Signed letter or statement is a genre lead, not a demonstrated source or reprint.",
+      "status": "excerpt_lead"
+    },
+    {
+      "eventKey": "1947-04-24|sn85053223/1947-04-24/ed-1/sp=2",
+      "pageKey": "sn85053223/1947-04-24/ed-1/sp=2",
+      "category": "syndicated_feature",
+      "credit": "This picture shows part of huge crowd",
+      "note": "Matching caption found in independent newspaper text from a page carrying a Western Newspaper Union credit. Association with this image needs layout review.",
+      "status": "excerpt_lead"
+    },
+    {
+      "eventKey": "1947-05-03|sn92060454/1947-05-03/ed-1/sp=2",
+      "pageKey": "sn92060454/1947-05-03/ed-1/sp=2",
+      "category": "unclear_credit",
+      "credit": "(FP)",
+      "note": "Possible service abbreviation; do not expand without checking the article heading.",
+      "status": "excerpt_lead"
+    },
+    {
+      "eventKey": "1949-08-06|sn83004231/1949-08-06/ed-1/sp=6",
+      "pageKey": "sn83004231/1949-08-06/ed-1/sp=6",
+      "category": "byline",
+      "credit": "By Arlington Sands",
+      "note": "Named byline; by itself does not prove local reporting or independent journalism.",
+      "status": "excerpt_lead"
+    },
+    {
+      "eventKey": "1950-02-23|sn78000533/1950-02-23/ed-1/sp=5",
+      "pageKey": "sn78000533/1950-02-23/ed-1/sp=5",
+      "category": "rejected_adjacent",
+      "credit": "IUE WINS GENERAL MILLS Minneapolis (LPA)",
+      "note": "Credit follows a new headline after the target excerpt and probably belongs to another article. Excluded from lead filters.",
+      "status": "excerpt_rejected_adjacent"
+    },
+    {
+      "eventKey": "1953-06-08|sn88063132/1953-06-08/ed-1/sp=2",
+      "pageKey": "sn88063132/1953-06-08/ed-1/sp=2",
+      "category": "unclear_credit",
+      "credit": "NEW YORK (IP",
+      "note": "Possible damaged service credit; do not normalize without visual review.",
+      "status": "excerpt_lead"
+    },
+    {
+      "eventKey": "1955-08-04|sn89077295/1955-08-04/ed-1/sp=1",
+      "pageKey": "sn89077295/1955-08-04/ed-1/sp=1",
+      "category": "unclear_credit",
+      "credit": "(CNS)",
+      "note": "Possible service abbreviation; retain literally until checked.",
+      "status": "excerpt_lead"
+    },
+    {
+      "eventKey": "1956-09-28|sn99061530/1956-09-28/ed-1/sp=4",
+      "pageKey": "sn99061530/1956-09-28/ed-1/sp=4",
+      "category": "newspaper_credit",
+      "credit": "OBJECTION TO FACTS? (Norfolk Ledger-Dispatch)",
+      "note": "Newspaper credit suggests possible scissors-and-paste material; credited newspaper is not a mapped member of this cluster.",
+      "status": "excerpt_lead"
+    }
+  ],
+  "comparators": [
+    {
+      "eventKey": "1946-01-10|sn82016181/1946-01-10/ed-1/sp=2",
+      "status": "external_text_match",
+      "category": "wire_service",
+      "publication": "The Bend Bulletin",
+      "issue": "1946-01-10",
+      "page": "2",
+      "credit": "By United Press",
+      "url": "https://oregonnews.uoregon.edu/lccn/sn90051770/1946-01-10/ed-1/seq-2.pdf#page=1",
+      "note": "Independent archival text matches opening and next sentence. Not a mapped target scan or second member of this cluster."
+    },
+    {
+      "eventKey": "1947-04-24|sn85053223/1947-04-24/ed-1/sp=2",
+      "status": "external_text_match",
+      "category": "syndicated_feature",
+      "publication": "Charlevoix County Herald",
+      "issue": "1947-04-25",
+      "page": "2",
+      "credit": "Released by Western Newspaper Union",
+      "url": "https://w.jvdl.info/newspapers/CHARLEVOIX%20COUNTY%20HERALD%201902-05-23%20thru%201953-07-24/CHARLEVOIX%20COUNTY%20HERALD%201943-01-01%20thru%201953-07-24/1947-04-25.pdf#page=2",
+      "note": "Matching caption in the archival text; the WNU credit is on the same page. Visual association with the caption is not yet established."
+    }
+  ],
+  "verifiedPairs": []
+}

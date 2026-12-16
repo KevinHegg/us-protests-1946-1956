@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,700;6..72,800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="network.css?v=quarter-20261216">
+<link rel="stylesheet" href="network.css?v=provenance-20261216">
 </head>
 <body>
 <div class="wrap">
@@ -32,6 +32,7 @@
         <label class="field">Time step<select id="time-step"><option value="quarter" selected>Quarter</option><option value="year">Year</option></select></label>
         <label class="field">Found by<select id="found"><option value="all">All sources</option><option value="phrase">Phrase searches</option><option value="sample">Sample only</option></select></label>
         <label class="field">Minimum shared events<select id="minimum"><option value="1">1 or more</option><option value="2">2 or more</option><option value="3">3 or more</option><option value="5">5 or more</option></select></label>
+        <label class="field evidence-field">Article-source evidence<select id="evidence"><option value="all">All coverage</option><option value="leads">Any source-credit lead</option><option value="wire_service">Wire-service lead</option><option value="newspaper_credit">Newspaper credit / reprint lead</option><option value="syndicated_feature">Syndicated feature / caption lead</option><option value="byline">Named byline lead</option><option value="other_format">Letter / statement lead</option><option value="unclear_credit">Unresolved credit</option></select></label>
         <button type="button" id="reset">Reset</button>
       </div>
     </section>
@@ -44,6 +45,12 @@
         <div><strong id="co-count">—</strong><span>Multi-city clusters</span></div>
         <div><strong id="edge-count">—</strong><span>Visible connections</span></div>
       </div>
+      <section class="pilot" aria-label="Article-source evidence pilot">
+        <div class="pilot-head"><strong>Article-source research pilot</strong><span><strong id="lead-count">—</strong> clusters with leads in selected date range</span></div>
+        <p id="pilot-status"></p>
+        <p id="pilot-method" class="evidence-note"></p>
+        <p><a href="provenance.json">Evidence records (JSON)</a> · <a href="../research/article-provenance/pilot_pages.csv">311-page review queue (CSV)</a> · <a href="https://github.com/KevinHegg/us-protests-1946-1956/tree/main/research/article-provenance">OCR workflow</a></p>
+      </section>
       <section id="network" class="network-card" aria-labelledby="map-label">
         <div class="map-top"><div><h2 id="map-label">Newspaper coverage network</h2><p>Click a city or connection to investigate its source pages.</p></div><div class="map-tools" aria-label="Map zoom"><button id="zoom-out" title="Zoom out" aria-label="Zoom out">−</button><button id="zoom-in" title="Zoom in" aria-label="Zoom in">+</button><button id="zoom-reset" title="Reset map view">Reset view</button></div></div>
         <div class="map-frame"><svg id="map" viewBox="0 0 1080 660" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Geographic graph of newspaper cities. Use the city and connection lists for a text alternative.">
@@ -52,7 +59,7 @@
           <g id="links"></g><g id="nodes"></g><g id="labels"></g>
         </svg><span class="map-instruction">Drag to pan when zoomed</span></div>
         <div class="legend"><span><i class="dot"></i> City · size by distinct event clusters</span><span><i class="line"></i> Co-coverage · width by shared clusters</span><span><i class="dim"></i> No visible connection</span></div>
-        <p class="map-note">Inset distances and connection curves are schematic; current state boundaries are geographic reference only. <span id="shown-note"></span></p>
+        <p class="map-note" id="evidence-note"></p><p class="map-note">Inset distances and connection curves are schematic; current state boundaries are geographic reference only. <span id="shown-note"></span></p>
       </section>
       <div class="explore">
         <section class="panel" aria-labelledby="cities-heading">
@@ -72,6 +79,7 @@
           <li>Links are undirected: each event cluster contributes at most one link to each unordered pair of distinct publication cities. Multiple pages by the same city add citations but not extra links or events. Same-city cross-newspaper coverage contributes to that city's totals, not a geographic connection.</li>
           <li>To count event–page citations, the title LCCN, issue date, edition and page number identify a page. Search-query parameters are ignored; repeat URLs within an event cluster are counted once. A page reporting multiple distinct clusters can contribute to each.</li>
           <li>The timeline uses the event cluster’s assigned date, which is based on newspaper publication dates. Choose calendar quarters (January–March, April–June, July–September, October–December) or years; cumulative mode includes all clusters up through the selected period. Corroborating pages may fall outside the assigned period. It is not a separately verified date of protest action. The original automated clustering and OCR limitations apply; co-coverage is evidence of a cluster, not proof that two papers reprinted the same story.</li>
+          <li>The article-source filters are based on provisional, page-specific cues in existing OCR excerpts, plus independent archival text comparisons. They narrow event clusters, not proven source-sharing links. A byline, agency credit, or publication credit does not establish what other newspapers in a cluster printed; new OCR and visual review of article boundaries are necessary. Missing cues do not demonstrate original reporting.</li>
           <li>Coverage is not a census of American protests or the press. The sampled Chronicling America corpus includes overseas events, and digitization, search, and clustering practices shape the network.</li>
           <li>Sources: <a href="https://www.loc.gov/collections/chronicling-america/">Library of Congress, Chronicling America</a>; <a href="authority.json">publication-city authority with catalog links</a>; <a href="https://github.com/PublicaMundi/MappingAPI/blob/master/data/geojson/us-states.json">state outline geometry</a>; <a href="../research/METHOD.md">project methodology</a>. Alaska and the U.S. Virgin Islands have separate insets. No protest sites are inferred from publisher addresses.</li>
         </ul>
@@ -81,6 +89,6 @@
   </main>
   <footer><a href="../">Return to the full events table and annual counts.</a> · <a href="../events_final.csv">Download original CSV.</a></footer>
 </div>
-<script type="module" src="network.mjs?v=quarter-20261216"></script>
+<script type="module" src="network.mjs?v=provenance-20261216"></script>
 </body>
 </html>

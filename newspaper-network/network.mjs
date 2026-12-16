@@ -1,4 +1,4 @@
-import {prepareEvents, filterEvents, summarize} from './network-core.mjs?v=quarter-20261216';
+import {prepareEvents, filterEvents, summarize, attachProvenance, filterEvidence, evidenceLabels} from './network-core.mjs?v=provenance-20261216';
 const $=id=>document.getElementById(id), fmt=n=>n.toLocaleString('en-US');
 const SVG='http://www.w3.org/2000/svg';
 function elt(tag, cls, txt){const el=document.createElement(tag);if(cls)el.className=cls;if(txt!==undefined)el.textContent=txt;return el;}
@@ -36,7 +36,7 @@ function renderMap(){
     const hit=svg('path',{d,class:'link-hit','data-edge':e.key,'aria-label':e.a+' and '+e.b+': '+e.events.length+' shared event clusters'},group);
     const title=svg('title',{},hit);title.textContent=e.a+' ↔ '+e.b+' · '+e.events.length+' shared event cluster'+(e.events.length===1?'':'s');
     hit.addEventListener('click',()=>pickEdge(e.key));
-    svg('path',{d,class:'net-link'+(isSelected?' selected':focus?' focused':selection?' faded':''),'stroke-width':lineWidth(e)},group);
+    svg('path',{d,class:'net-link'+($('evidence').value!=='all'?' lead-filter':'')+(isSelected?' selected':focus?' focused':selection?' faded':''),'stroke-width':lineWidth(e)},group);
   }
   const sorted=[...visibleCities].sort((a,b)=>b.events.length-a.events.length||a.name.localeCompare(b.name));
   for(const c of sorted){
@@ -86,7 +86,33 @@ function eventList(container,events,cityNames){
     const cited=e.pages.filter(p=>relevant.has(p.city));
     for(const p of cited)links.append(external(p.title+' · '+p.city+' · '+p.date+' · p. '+p.page+' ↗',p.url));
     const other=e.pages.length-cited.length;if(other)links.append(elt('span','more','+'+other+' other mapped citation'+(other===1?'':'s')));
-    row.append(links);list.append(row);
+    row.append(links);
+    if(e.observations?.length || e.comparators?.length){
+      const research=elt('div','research-evidence');
+      research.append(elt('strong','','Article-source evidence'));
+      for(const o of e.observations || []){
+        const source=e.pages.find(p=>p.key===o.pageKey);
+        const item=elt('div','research-item');
+        item.append(elt('span','evidence-label',evidenceLabels[o.category]+' · '+(o.status==='scan_verified'?'Scan reviewed':o.status==='excerpt_rejected_adjacent'?'Excluded OCR cue':'Unverified OCR cue')));
+        item.append(external(source.title+' · '+source.date+' · p. '+source.page+' ↗',source.url));
+        item.append(elt('p','','“'+o.credit+'”'));
+        item.append(elt('p','evidence-note',o.note));
+        if(o.cropUrl)item.append(external('Review scan crop ↗',o.cropUrl));
+        research.append(item);
+      }
+      for(const c of e.comparators || []){
+        const item=elt('div','research-item');
+        item.append(elt('span','evidence-label','Independent archival text match — not a mapped target scan'));
+        item.append(external(c.publication+' · '+c.issue+' · p. '+c.page+' ↗',c.url));
+        item.append(elt('p','','“'+c.credit+'”'));
+        item.append(elt('p','evidence-note',c.note));
+        research.append(item);
+      }
+      row.append(research);
+    } else if(new Set(e.pages.map(p=>p.city)).size>1){
+      row.append(elt('p','evidence-note','Priority pilot: no source-credit lead in representative excerpt; original pages not scan-reviewed.'));
+    }
+    list.append(row);
   }
   container.append(list);
   if(sorted.length>limit){const btn=elt('button','','Show '+Math.min(24,sorted.length-limit)+' more ('+fmt(sorted.length-limit)+' remaining)');btn.id='more-events';btn.type='button';btn.addEventListener('click',()=>{limit+=24;renderDetails();$('more-events')?.focus();});container.append(btn);}
@@ -143,7 +169,11 @@ function refresh(){
   const first=year===FIRST_YEAR&&(quarter===null||quarter===1);
   $('year-label').textContent=cum&&!first?FIRST_YEAR+'–'+period:period;
   $('year').setAttribute('aria-valuetext',cum&&!first?(quarter?'1946 Q1 to ':'1946 to ')+period:period);
-  summary=summarize(filterEvents(allEvents,year,cum,$('found').value,quarter));
+  const temporal=filterEvents(allEvents,year,cum,$('found').value,quarter);
+  const filtered=filterEvidence(temporal,$('evidence').value);
+  summary=summarize(filtered);
+  $('lead-count').textContent=fmt(filterEvidence(temporal,'leads').length);
+  $('evidence-note').textContent=$('evidence').value==='all'?'Every line is co-coverage, not an inferred transmission route.':'Dashed lines show co-coverage in clusters with matching article-source leads; they do not establish that both newspapers used that source.';
   visibleEdges=[...summary.edges.values()].filter(e=>e.events.length>=minimum&&geo.points[e.a]&&geo.points[e.b]);
   const linked=new Set(visibleEdges.flatMap(e=>[e.a,e.b]));
   visibleCities=[...summary.cities.values()].filter(c=>geo.points[c.name]&&(!$('connected').checked||linked.has(c.name)));
@@ -173,14 +203,17 @@ for(const type of ['pointerup','pointercancel','lostpointercapture'])map.addEven
 $('zoom-in').addEventListener('click',()=>changeZoom(1.5));$('zoom-out').addEventListener('click',()=>changeZoom(1/1.5));$('zoom-reset').addEventListener('click',resetView);
 $('year').addEventListener('input',()=>{stopPlay();refresh();});
 $('time-step').addEventListener('change',()=>{stopPlay();const period=timelinePeriod();configureTimeline($('time-step').value,period);refresh();});
-for(const id of ['cumulative','connected','found','minimum'])$(id).addEventListener('change',()=>{stopPlay();refresh();});
+for(const id of ['cumulative','connected','found','minimum','evidence'])$(id).addEventListener('change',()=>{stopPlay();refresh();});
 $('search-city').addEventListener('input',renderCityList);
 $('clear-selection').addEventListener('click',clearSelection);
 $('play').addEventListener('click',play);
-$('reset').addEventListener('click',()=>{stopPlay();configureTimeline('quarter',{year:LAST_YEAR,quarter:4});$('cumulative').checked=true;$('connected').checked=false;$('found').value='all';$('minimum').value='1';$('search-city').value='';selectedCity=null;selectedEdge=null;resetView();refresh();});
+$('reset').addEventListener('click',()=>{stopPlay();configureTimeline('quarter',{year:LAST_YEAR,quarter:4});$('cumulative').checked=true;$('connected').checked=false;$('found').value='all';$('evidence').value='all';$('minimum').value='1';$('search-city').value='';selectedCity=null;selectedEdge=null;resetView();refresh();});
 try{
-  const [data,a,g]=await Promise.all([safeFetch('../events_final.json'),safeFetch('authority.json'),safeFetch('geometry.json')]);authority=a;geo=g;
-  allEvents=prepareEvents(data.events,authority);const audit=summarize(allEvents);
+  const [data,a,g,provenance]=await Promise.all([safeFetch('../events_final.json'),safeFetch('authority.json'),safeFetch('geometry.json'),safeFetch('provenance.json?v=provenance-20261216')]);authority=a;geo=g;
+  allEvents=attachProvenance(prepareEvents(data.events,authority),provenance);const audit=summarize(allEvents);
+  const scope=provenance.scope;
+  $('pilot-status').textContent=fmt(scope.scanReviewedPages)+' of '+fmt(scope.priorityPages)+' priority pages scan-reviewed · '+fmt(scope.screenedRepresentativeExcerpts)+' representative excerpts screened · '+fmt(provenance.comparators.length)+' independent archival text matches · '+fmt(provenance.verifiedPairs.length)+' verified shared-source relationships';
+  $('pilot-method').textContent=scope.method;
   $('audit').textContent='Full-corpus audit: '+fmt(audit.rawCount)+' original URL entries; '+fmt(audit.duplicates)+' duplicate entries within event clusters; '+fmt(audit.pageCount)+' mapped event–page citations; '+fmt(audit.unresolved)+' unresolved entries. '+fmt(audit.titleCount)+' newspaper titles across '+fmt(audit.cities.size)+' publication cities.';
   setupMap();resetView();refresh();$('loading').hidden=true;$('content').hidden=false;
 }catch(error){

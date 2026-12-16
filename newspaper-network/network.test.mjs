@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {parsePage, prepareEvents, filterEvents, summarize, quarterOf} from './network-core.mjs';
+import {parsePage, prepareEvents, filterEvents, summarize, quarterOf, attachProvenance, filterEvidence} from './network-core.mjs';
 const read = path => JSON.parse(fs.readFileSync(new URL(path, import.meta.url),'utf8'));
 const auth=read('./authority.json'), geo=read('./geometry.json'), raw=read('../events_final.json');
 const events=prepareEvents(raw.events,auth), all=summarize(events);
@@ -60,4 +60,27 @@ test('calendar quarter boundaries and quarter counts reconcile with annual count
   assert.equal(count,1125);
   assert.equal(filterEvents(events,1956,true,'sample',4).length,80);
   assert.equal(filterEvents(events,1956,true,'phrase',4).length,1045);
+});
+
+test('article-source pilot is page-scoped and does not change baseline counts',()=>{
+  const evidence=read('./provenance.json');
+  const enriched=attachProvenance(prepareEvents(raw.events,auth),evidence);
+  const priority=enriched.filter(e=>new Set(e.pages.map(p=>p.city)).size>1);
+  assert.equal(priority.length,evidence.scope.multiCityClusters);
+  assert.equal(new Set(priority.flatMap(e=>e.pages.map(p=>p.key))).size,evidence.scope.priorityPages);
+  assert.equal(evidence.scope.scanReviewedPages,0);
+  assert.equal(evidence.verifiedPairs.length,0);
+  assert.equal(evidence.comparators.length,2);
+  assert.equal(filterEvidence(enriched,'all').length,1125);
+  assert.equal(summarize(enriched).edges.size,all.edges.size);
+  assert.equal(filterEvidence(enriched,'leads').length,9);
+  assert.equal(filterEvidence(enriched,'wire_service').length,2);
+  assert.equal(filterEvidence(enriched,'newspaper_credit').length,1);
+  assert.equal(filterEvidence(enriched,'syndicated_feature').length,1);
+  assert.equal(filterEvidence(enriched,'unclear_credit').length,3);
+  assert.equal(filterEvidence(enriched,'rejected_adjacent').length,0);
+  assert.equal(filterEvidence(filterEvents(enriched,1946,false,'all',1),'leads').length,1);
+  const one=enriched[14];assert.equal(one.observations[0].pageKey,one.pages[0].key);
+  assert.equal(one.comparators[0].publication,'The Bend Bulletin');
+  assert.throws(()=>attachProvenance(prepareEvents(raw.events,auth),{observations:[{...evidence.observations[0],pageKey:'not-a-page'}]}));
 });
